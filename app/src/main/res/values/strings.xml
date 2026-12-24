@@ -78,7 +78,6 @@
     <string name="pref_privacy">Ad privacy settings</string>
     <string name="pref_privacy_policy">Privacy policy</string>
     <string name="privacy_policy_url">https://complexprogrammer.uz/privacy/</string>
-    <string name="telegram">Telegram channel</string>
     <string name="version">Version %s</string>
     <string name="send_me_bugs">Feedback and bug reports</string>
     <string name="site_url">www.complexprogrammer.uz</string>
@@ -101,4 +100,42 @@
     <string name="alert_already_below">The rate is already below this value</string>
     <string name="chart_min">Lowest</string>
     <string name="chart_max">Highest</string>
+
+    <!-- Account, messages, links -->
+    <string name="sign_in">Sign in</string>
+    <string name="sign_in_summary">With Telegram or Google</string>
+    <string name="sign_in_text">Your favorite currencies and rate alerts will be kept in your account and appear on all your devices.</string>
+    <string name="sign_in_telegram">Sign in with Telegram</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="account_summary">%s · favorites and alerts are saved</string>
+    <string name="account_text">Your favorite currencies and rate alerts are kept in this account.</string>
+    <string name="signed_in">You are signed in</string>
+    <string name="sign_out">Sign out</string>
+    <string name="signed_out">You are signed out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete_account_text">The account and all its data on complexprogrammer.uz will be deleted for good, including results in our other apps and games. Favorites and alerts on this phone will stay.</string>
+    <string name="account_deleted">The account is deleted</string>
+    <string name="account_failed">That didn\'t work. Please try again.</string>
+    <string name="no_browser">No browser found on this phone</string>
+    <string name="messages">Messages</string>
+    <string name="messages_new">Messages, new: %d</string>
+    <string name="messages_empty">No messages yet</string>
+    <string name="messages_error">Couldn\'t load the messages. Pull down to try again.</string>
+    <string name="message_new">New</string>
+    <string name="message_open">Open</string>
+    <string name="pref_news">News and announcements</string>
+    <string name="pref_news_summary">Messages about the app and new features</string>
+    <string name="cat_social">Follow us</string>
+    <string name="social_channel">Telegram channel</string>
+    <string name="social_group">Telegram group</string>
+    <string name="social_bot">Telegram bot</string>
+    <string name="social_youtube">YouTube</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_advertise">Advertise with us</string>
+    <string name="rate_app">Rate the app</string>
+    <string name="rate_app_summary">On Google Play</string>
+    <string name="share_app">Share the app</string>
+    <string name="share_app_text">Exchange rates of the Central Bank of Uzbekistan, a converter and rate alerts:</string>
+    <string name="update_ready">The new version is ready</string>
+    <string name="update_restart">Restart</string>
 </resources>

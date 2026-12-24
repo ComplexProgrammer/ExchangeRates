@@ -78,7 +78,6 @@
     <string name="pref_privacy">Reklama maxfiylik sozlamalari</string>
     <string name="pref_privacy_policy">Maxfiylik siyosati</string>
     <string name="privacy_policy_url">https://complexprogrammer.uz/privacy/</string>
-    <string name="telegram">Telegram kanal</string>
     <string name="version">Versiya %s</string>
     <string name="send_me_bugs">Taklif va xatolar haqida yoziş</string>
     <string name="site_url">www.complexprogrammer.uz</string>
@@ -101,4 +100,42 @@
     <string name="alert_already_below">Kurs allaqaçon bu qiymatdan past</string>
     <string name="chart_min">Eng past</string>
     <string name="chart_max">Eng yuqori</string>
+
+    <!-- Account, messages, links -->
+    <string name="sign_in">Akkauntga kiriş</string>
+    <string name="sign_in_summary">Telegram yoki Google orqali</string>
+    <string name="sign_in_text">Sevimli valyutalaringiz va kurs eslatmalaringiz akkauntda saqlanadi hamda barça qurilmalaringizda körinadi.</string>
+    <string name="sign_in_telegram">Telegram orqali kiriş</string>
+    <string name="sign_in_google">Google orqali kiriş</string>
+    <string name="account_summary">%s · sevimlilar va eslatmalar saqlanmoqda</string>
+    <string name="account_text">Sevimli valyutalaringiz va kurs eslatmalaringiz şu akkauntda saqlanadi.</string>
+    <string name="signed_in">Akkauntga kirdingiz</string>
+    <string name="sign_out">Çiqiş</string>
+    <string name="signed_out">Akkauntdan çiqdingiz</string>
+    <string name="delete_account">Akkauntni öçiriş</string>
+    <string name="delete_account_text">Akkaunt va uning complexprogrammer.uz saytidagi barça ma\'lumotlari, jumladan boşqa ilova va öyinlarimizdagi natijalar butunlay öçiriladi. Şu telefondagi sevimlilar va eslatmalar qoladi.</string>
+    <string name="account_deleted">Akkaunt öçirildi</string>
+    <string name="account_failed">Bajarilmadi. Qayta urinib köring.</string>
+    <string name="no_browser">Telefonda brauzer topilmadi</string>
+    <string name="messages">Xabarlar</string>
+    <string name="messages_new">Xabarlar, yangisi: %d</string>
+    <string name="messages_empty">Hali xabar yöq</string>
+    <string name="messages_error">Xabarlarni yuklab bölmadi. Qayta uriniş uçun pastga torting.</string>
+    <string name="message_new">Yangi</string>
+    <string name="message_open">Oçiş</string>
+    <string name="pref_news">Yangiliklar va e\'lonlar</string>
+    <string name="pref_news_summary">Ilova va yangi imkoniyatlar haqida xabarlar</string>
+    <string name="cat_social">Bizni ijtimoiy tarmoqlarda kuzating</string>
+    <string name="social_channel">Telegram kanal</string>
+    <string name="social_group">Telegram guruh</string>
+    <string name="social_bot">Telegram bot</string>
+    <string name="social_youtube">YouTube</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_advertise">Reklama beriş</string>
+    <string name="rate_app">Ilovani baholaş</string>
+    <string name="rate_app_summary">Google Play\'da</string>
+    <string name="share_app">Ilovani ulaşiş</string>
+    <string name="share_app_text">Özbekiston Markaziy banki kurslari, kalkulyator va kurs eslatmalari:</string>
+    <string name="update_ready">Yangi versiya tayyor</string>
+    <string name="update_restart">Qayta işga tuşiriş</string>
 </resources>

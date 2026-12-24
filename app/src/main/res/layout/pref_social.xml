@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <com.google.android.material.chip.ChipGroup
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:chipSpacingHorizontal="8dp"
+        app:chipSpacingVertical="0dp">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/social_channel"
+            style="@style/Widget.ExchangeRates.LinkChip"
+            android:text="@string/social_channel"
+            app:chipIcon="@drawable/logo_telegram" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/social_group"
+            style="@style/Widget.ExchangeRates.LinkChip"
+            android:text="@string/social_group"
+            app:chipIcon="@drawable/logo_telegram" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/social_bot"
+            style="@style/Widget.ExchangeRates.LinkChip"
+            android:text="@string/social_bot"
+            app:chipIcon="@drawable/logo_telegram" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/social_youtube"
+            style="@style/Widget.ExchangeRates.LinkChip"
+            android:text="@string/social_youtube"
+            app:chipIcon="@drawable/logo_youtube" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/social_instagram"
+            style="@style/Widget.ExchangeRates.LinkChip"
+            android:text="@string/social_instagram"
+            app:chipIcon="@drawable/logo_instagram" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/social_advertise"
+            style="@style/Widget.ExchangeRates.LinkChip"
+            android:text="@string/social_advertise"
+            app:chipIcon="@drawable/ic_campaign"
+            app:chipIconTint="@color/brand" />
+    </com.google.android.material.chip.ChipGroup>
+</FrameLayout>

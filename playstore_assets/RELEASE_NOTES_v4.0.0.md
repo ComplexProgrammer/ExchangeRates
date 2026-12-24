@@ -10,6 +10,8 @@
 • Hesap makinesi basamakları ayırıyor ve küçük tutarları doğru gösteriyor
 • Bayraklar ve grafik internetsiz de görünüyor
 • Tam ekran geçiş reklamları kaldırıldı
+• Telegram veya Google ile giriş: favoriler ve kur uyarıları tüm cihazlarınızda
+• Haberler ve duyurular
 • Hatalar giderildi
 </tr-TR>
 
@@ -20,6 +22,8 @@ What's new in version 4.0.0:
 • The converter groups digits and shows small amounts correctly
 • Flags and charts also work offline
 • Full-screen ads between screens are gone
+• Sign in with Telegram or Google: favorites and alerts on all your devices
+• News and announcements
 • Crash and bug fixes
 </en-US>
 
@@ -30,6 +34,8 @@ What's new in version 4.0.0:
 • Конвертер разделяет разряды и верно показывает малые суммы
 • Флаги и графики работают без интернета
 • Убрана полноэкранная реклама между экранами
+• Вход через Telegram или Google: избранное и уведомления на всех устройствах
+• Новости и объявления
 • Исправлены сбои и ошибки
 </ru-RU>
 
@@ -40,6 +46,8 @@ What's new in version 4.0.0:
 • Kalkulyator raqamlarni guruhlaydi va kiçik summalarni töğri körsatadi
 • Bayroqlar va grafiklar internetsiz ham körinadi
 • Ekranlar orasidagi töliq ekranli reklama olib taşlandi
+• Telegram yoki Google orqali kiriş: sevimlilar va eslatmalar barça qurilmalarda
+• Yangiliklar va e'lonlar
 • Nosozliklar tuzatildi
 </uz-UZ>
 ```

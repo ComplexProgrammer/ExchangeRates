@@ -15,6 +15,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.TimeZone;
 
 import exchangerates.complexprogrammer.uz.R;
 import exchangerates.complexprogrammer.uz.models.Response;
@@ -103,6 +104,17 @@ public class Formatters {
 
     public static String dateTime(Context context, long time) {
         return new SimpleDateFormat("dd.MM.yyyy HH:mm", LocaleHelper.getLocale(context)).format(new Date(time));
+    }
+
+    /** Date and time of the site ("2026-12-24T07:32:50.602+00:00", always UTC) on the user's clock. */
+    public static String isoDate(Context context, String date) {
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+        format.setTimeZone(TimeZone.getTimeZone("UTC"));
+        try {
+            return dateTime(context, format.parse(date).getTime());
+        } catch (ParseException | NullPointerException e) {
+            return "";
+        }
     }
 
     @ColorRes

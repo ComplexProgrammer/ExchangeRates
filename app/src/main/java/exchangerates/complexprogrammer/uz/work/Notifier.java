@@ -6,8 +6,11 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Build;
+import android.service.notification.StatusBarNotification;
 
+import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.app.TaskStackBuilder;
@@ -18,6 +21,7 @@ import java.util.Set;
 
 import exchangerates.complexprogrammer.uz.DetailActivity;
 import exchangerates.complexprogrammer.uz.MainActivity;
+import exchangerates.complexprogrammer.uz.MessagesActivity;
 import exchangerates.complexprogrammer.uz.R;
 import exchangerates.complexprogrammer.uz.models.RateAlert;
 import exchangerates.complexprogrammer.uz.models.Response;
@@ -29,6 +33,8 @@ import exchangerates.complexprogrammer.uz.services.RatesRepository;
 public class Notifier {
     private static final String CHANNEL_DAILY = "daily";
     private static final String CHANNEL_ALERTS = "alerts";
+    private static final String CHANNEL_NEWS = "news";
+    private static final String TAG_NEWS = "news";
     private static final int DAILY_ID = 1;
 
     public static void createChannels(Context context) {
@@ -38,6 +44,8 @@ public class Notifier {
                 context.getString(R.string.channel_daily), NotificationManager.IMPORTANCE_DEFAULT));
         manager.createNotificationChannel(new NotificationChannel(CHANNEL_ALERTS,
                 context.getString(R.string.channel_alerts), NotificationManager.IMPORTANCE_HIGH));
+        manager.createNotificationChannel(new NotificationChannel(CHANNEL_NEWS,
+                context.getString(R.string.pref_news), NotificationManager.IMPORTANCE_DEFAULT));
     }
 
     /** Lists favorite currencies (USD, EUR, RUB by default) for the new date. */
@@ -88,11 +96,44 @@ public class Notifier {
                 .setAutoCancel(true));
     }
 
-    @SuppressLint("MissingPermission")
+    /** A message from the site. Tapping it opens the list of messages. */
+    public static void showNews(Context base, int id, String title, String body, @Nullable Bitmap picture) {
+        Context context = LocaleHelper.localized(base);
+        PendingIntent open = TaskStackBuilder.create(context)
+                .addNextIntentWithParentStack(new Intent(context, MessagesActivity.class))
+                .getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_NEWS)
+                .setSmallIcon(R.drawable.ic_stat_rates)
+                .setContentTitle(title.isEmpty() ? context.getString(R.string.app_name) : title)
+                .setContentText(body)
+                .setContentIntent(open)
+                .setAutoCancel(true);
+        if (picture == null) {
+            builder.setStyle(new NotificationCompat.BigTextStyle().bigText(body));
+        } else {
+            builder.setLargeIcon(picture)
+                    .setStyle(new NotificationCompat.BigPictureStyle().bigPicture(picture).setSummaryText(body));
+        }
+        notify(context, TAG_NEWS, id, builder);
+    }
+
+    /** The messages were read in the app. */
+    public static void clearNews(Context context) {
+        NotificationManager manager = context.getSystemService(NotificationManager.class);
+        for (StatusBarNotification shown : manager.getActiveNotifications()) {
+            if (TAG_NEWS.equals(shown.getTag())) manager.cancel(TAG_NEWS, shown.getId());
+        }
+    }
+
     private static boolean notify(Context context, int id, NotificationCompat.Builder builder) {
+        return notify(context, null, id, builder);
+    }
+
+    @SuppressLint("MissingPermission")
+    private static boolean notify(Context context, @Nullable String tag, int id, NotificationCompat.Builder builder) {
         if (!canNotify(context)) return false;
         builder.setColor(ContextCompat.getColor(context, R.color.brand));
-        NotificationManagerCompat.from(context).notify(id, builder.build());
+        NotificationManagerCompat.from(context).notify(tag, id, builder.build());
         return true;
     }
 

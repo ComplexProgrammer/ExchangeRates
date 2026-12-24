@@ -1,6 +1,8 @@
 package exchangerates.complexprogrammer.uz;
 
+import android.Manifest;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,6 +16,8 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -33,16 +37,22 @@ import java.util.concurrent.TimeUnit;
 
 import exchangerates.complexprogrammer.uz.ads.AdManager;
 import exchangerates.complexprogrammer.uz.models.Response;
+import exchangerates.complexprogrammer.uz.push.PushTopics;
+import exchangerates.complexprogrammer.uz.services.Account;
 import exchangerates.complexprogrammer.uz.services.AppPrefs;
 import exchangerates.complexprogrammer.uz.services.LocaleHelper;
+import exchangerates.complexprogrammer.uz.services.Messages;
 import exchangerates.complexprogrammer.uz.services.NetworkUtil;
 import exchangerates.complexprogrammer.uz.services.RatesRepository;
+import exchangerates.complexprogrammer.uz.ui.AppUpdate;
 import exchangerates.complexprogrammer.uz.ui.LineChartView;
 import exchangerates.complexprogrammer.uz.ui.RateViews;
 import exchangerates.complexprogrammer.uz.ui.RatesAdapter;
+import exchangerates.complexprogrammer.uz.ui.ReviewPrompt;
 import exchangerates.complexprogrammer.uz.ui.Screen;
 import exchangerates.complexprogrammer.uz.ui.TextChanged;
 import exchangerates.complexprogrammer.uz.widget.RatesWidgetProvider;
+import exchangerates.complexprogrammer.uz.work.Notifier;
 import exchangerates.complexprogrammer.uz.work.RatesWorker;
 
 /** Summary of the main currency, then the searchable list of all rates. */
@@ -68,7 +78,13 @@ public class MainActivity extends AppCompatActivity implements RatesAdapter.List
     private String heroCcy;
     private boolean keepSplash = true;
     private boolean loading;
+    private boolean openedCurrency;
     private long lastFetch;
+
+    private final ActivityResultLauncher<String> notificationPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> {
+                // Without it news still wait behind the bell.
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -112,8 +128,11 @@ public class MainActivity extends AppCompatActivity implements RatesAdapter.List
         findViewById(R.id.retry).setOnClickListener(v -> refresh());
         findViewById(R.id.settings).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
         hero.setOnClickListener(v -> {
-            if (heroCcy != null) startActivity(DetailActivity.intent(this, heroCcy));
+            if (heroCcy != null) openCurrency(heroCcy);
         });
+        bindMessages();
+        // Another phone of the same account changed the favorites.
+        Account.get(this).changes().observe(this, change -> render(false));
         if (savedInstanceState != null) filter = savedInstanceState.getInt(STATE_FILTER, filter);
         bindSearch();
 
@@ -128,7 +147,32 @@ public class MainActivity extends AppCompatActivity implements RatesAdapter.List
         splash.setKeepOnScreenCondition(() -> keepSplash);
         handler.postDelayed(() -> keepSplash = false, MAX_SPLASH_MS);
 
-        AdManager.init(this, () -> AdManager.loadBanner(this, adContainer));
+        AdManager.init(this, () -> {
+            AdManager.loadBanner(this, adContainer);
+            // After the consent form, so that two questions never overlap.
+            askForNotifications();
+        });
+        new AppUpdate(this, findViewById(R.id.coordinator));
+    }
+
+    private void bindMessages() {
+        View button = findViewById(R.id.messages);
+        TextView badge = findViewById(R.id.messages_badge);
+        button.setOnClickListener(v -> startActivity(new Intent(this, MessagesActivity.class)));
+        Messages.unread().observe(this, count -> {
+            badge.setText(count > 9 ? "9+" : String.valueOf(count));
+            badge.setVisibility(count > 0 ? View.VISIBLE : View.GONE);
+            button.setContentDescription(count > 0
+                    ? getString(R.string.messages_new, count) : getString(R.string.messages));
+        });
+        Messages.updateUnread(this);
+    }
+
+    private void askForNotifications() {
+        if (Build.VERSION.SDK_INT >= 33 && !Notifier.canNotify(this) && AppPrefs.isNewsEnabled(this)
+                && AppPrefs.shouldAskNotifications(this)) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 
     private void bindSearch() {
@@ -183,6 +227,14 @@ public class MainActivity extends AppCompatActivity implements RatesAdapter.List
         if (lastFetch == 0 || SystemClock.elapsedRealtime() - lastFetch > STALE_MS) refresh();
         // Hides the banner once the user earned the ad-free period.
         if (AdManager.isReady()) AdManager.loadBanner(this, adContainer);
+        // The language may have changed, so the topic and the feed are checked again.
+        PushTopics.sync(this);
+        Messages.refresh(this, null);
+        Account.get(this).syncIfNeeded();
+        if (openedCurrency) {
+            openedCurrency = false;
+            ReviewPrompt.askIfGoodMoment(this);
+        }
     }
 
     private void refresh() {
@@ -274,7 +326,12 @@ public class MainActivity extends AppCompatActivity implements RatesAdapter.List
 
     @Override
     public void onRateClick(Response rate) {
-        startActivity(DetailActivity.intent(this, rate.getCcy()));
+        openCurrency(rate.getCcy());
+    }
+
+    private void openCurrency(String ccy) {
+        openedCurrency = true;
+        startActivity(DetailActivity.intent(this, ccy));
     }
 
     @Override
@@ -282,6 +339,12 @@ public class MainActivity extends AppCompatActivity implements RatesAdapter.List
         AppPrefs.toggleFavorite(this, rate.getCcy());
         render(false);
         RatesWidgetProvider.updateAll(getApplicationContext(), rates);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Account.get(this).syncIfNeeded();
     }
 
     @Override

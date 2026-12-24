@@ -34,5 +34,8 @@
     <color name="hero_down">#FFB1AC</color>
     <color name="hero_line">#FFD166</color>
 
+    <!-- Dark enough for white text; the logo itself is lighter. -->
+    <color name="telegram">#1B7FB0</color>
+
     <color name="white">#FFFFFF</color>
 </resources>

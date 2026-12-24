@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The key to the account and its sync state belong to one phone. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="account_session.xml" />
+    <exclude domain="sharedpref" path="account.xml" />
+</full-backup-content>

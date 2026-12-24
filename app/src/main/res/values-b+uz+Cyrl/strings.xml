@@ -78,7 +78,6 @@
     <string name="pref_privacy">Реклама махфийлик созламалари</string>
     <string name="pref_privacy_policy">Махфийлик сиёсати</string>
     <string name="privacy_policy_url">https://complexprogrammer.uz/privacy/</string>
-    <string name="telegram">Telegram канал</string>
     <string name="version">Версия %s</string>
     <string name="send_me_bugs">Таклиф ва хатолар ҳақида ёзиш</string>
     <string name="site_url">www.complexprogrammer.uz</string>
@@ -101,4 +100,42 @@
     <string name="alert_already_below">Курс аллақачон бу қийматдан паст</string>
     <string name="chart_min">Энг паст</string>
     <string name="chart_max">Энг юқори</string>
+
+    <!-- Account, messages, links -->
+    <string name="sign_in">Аккаунтга кириш</string>
+    <string name="sign_in_summary">Telegram ёки Google орқали</string>
+    <string name="sign_in_text">Севимли валюталарингиз ва курс эслатмаларингиз аккаунтда сақланади ҳамда барча қурилмаларингизда кўринади.</string>
+    <string name="sign_in_telegram">Telegram орқали кириш</string>
+    <string name="sign_in_google">Google орқали кириш</string>
+    <string name="account_summary">%s · севимлилар ва эслатмалар сақланмоқда</string>
+    <string name="account_text">Севимли валюталарингиз ва курс эслатмаларингиз шу аккаунтда сақланади.</string>
+    <string name="signed_in">Аккаунтга кирдингиз</string>
+    <string name="sign_out">Чиқиш</string>
+    <string name="signed_out">Аккаунтдан чиқдингиз</string>
+    <string name="delete_account">Аккаунтни ўчириш</string>
+    <string name="delete_account_text">Аккаунт ва унинг complexprogrammer.uz сайтидаги барча маълумотлари, жумладан бошқа илова ва ўйинларимиздаги натижалар бутунлай ўчирилади. Шу телефондаги севимлилар ва эслатмалар қолади.</string>
+    <string name="account_deleted">Аккаунт ўчирилди</string>
+    <string name="account_failed">Бажарилмади. Қайта уриниб кўринг.</string>
+    <string name="no_browser">Телефонда браузер топилмади</string>
+    <string name="messages">Хабарлар</string>
+    <string name="messages_new">Хабарлар, янгиси: %d</string>
+    <string name="messages_empty">Ҳали хабар йўқ</string>
+    <string name="messages_error">Хабарларни юклаб бўлмади. Қайта уриниш учун пастга тортинг.</string>
+    <string name="message_new">Янги</string>
+    <string name="message_open">Очиш</string>
+    <string name="pref_news">Янгиликлар ва эълонлар</string>
+    <string name="pref_news_summary">Илова ва янги имкониятлар ҳақида хабарлар</string>
+    <string name="cat_social">Бизни ижтимоий тармоқларда кузатинг</string>
+    <string name="social_channel">Telegram канал</string>
+    <string name="social_group">Telegram гуруҳ</string>
+    <string name="social_bot">Telegram бот</string>
+    <string name="social_youtube">YouTube</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_advertise">Реклама бериш</string>
+    <string name="rate_app">Иловани баҳолаш</string>
+    <string name="rate_app_summary">Google Play\'да</string>
+    <string name="share_app">Иловани улашиш</string>
+    <string name="share_app_text">Ўзбекистон Марказий банки курслари, калькулятор ва курс эслатмалари:</string>
+    <string name="update_ready">Янги версия тайёр</string>
+    <string name="update_restart">Қайта ишга тушириш</string>
 </resources>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <Preference
+        app:icon="@drawable/ic_person"
+        app:key="account"
+        app:layout="@layout/pref_row"
+        app:persistent="false"
+        app:title="@string/sign_in" />
+
     <PreferenceCategory
         app:layout="@layout/pref_category"
         app:title="@string/cat_general">
@@ -40,6 +47,14 @@
             app:layout="@layout/pref_row"
             app:key="alerts"
             app:title="@string/pref_alerts" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:icon="@drawable/ic_campaign"
+            app:key="news_notification"
+            app:layout="@layout/pref_row"
+            app:summary="@string/pref_news_summary"
+            app:title="@string/pref_news"
+            app:widgetLayout="@layout/pref_switch" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -61,18 +76,29 @@
 
     <PreferenceCategory
         app:layout="@layout/pref_category"
+        app:title="@string/cat_social">
+        <exchangerates.complexprogrammer.uz.ui.SocialPreference app:key="social" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:layout="@layout/pref_category"
         app:title="@string/cat_about">
+        <Preference
+            app:icon="@drawable/ic_star"
+            app:key="rate_app"
+            app:layout="@layout/pref_row"
+            app:summary="@string/rate_app_summary"
+            app:title="@string/rate_app" />
+        <Preference
+            app:icon="@drawable/ic_share"
+            app:key="share_app"
+            app:layout="@layout/pref_row"
+            app:title="@string/share_app" />
         <Preference
             app:icon="@drawable/ic_shield"
             app:layout="@layout/pref_row"
             app:key="privacy_policy"
             app:title="@string/pref_privacy_policy" />
-        <Preference
-            app:icon="@drawable/ic_send"
-            app:layout="@layout/pref_row"
-            app:key="telegram"
-            app:summary="t.me/ComplexProgrammer"
-            app:title="@string/telegram" />
         <Preference
             app:icon="@drawable/ic_email"
             app:layout="@layout/pref_row"

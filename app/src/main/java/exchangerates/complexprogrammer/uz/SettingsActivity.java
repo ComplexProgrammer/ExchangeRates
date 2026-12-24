@@ -33,9 +33,13 @@ import exchangerates.complexprogrammer.uz.ads.AdManager;
 import exchangerates.complexprogrammer.uz.ads.ConsentManager;
 import exchangerates.complexprogrammer.uz.models.RateAlert;
 import exchangerates.complexprogrammer.uz.models.Response;
+import exchangerates.complexprogrammer.uz.push.PushTopics;
+import exchangerates.complexprogrammer.uz.services.Account;
 import exchangerates.complexprogrammer.uz.services.AppPrefs;
 import exchangerates.complexprogrammer.uz.services.Formatters;
+import exchangerates.complexprogrammer.uz.services.Links;
 import exchangerates.complexprogrammer.uz.services.LocaleHelper;
+import exchangerates.complexprogrammer.uz.ui.AccountSheet;
 import exchangerates.complexprogrammer.uz.ui.GroupedListDecoration;
 import exchangerates.complexprogrammer.uz.ui.Screen;
 import exchangerates.complexprogrammer.uz.work.Notifier;
@@ -60,11 +64,14 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     public static class SettingsFragment extends PreferenceFragmentCompat {
+        /** The switch that made the app ask for the permission. */
+        private String askedFor = AppPrefs.KEY_DAILY;
         private final ActivityResultLauncher<String> notificationPermission = registerForActivityResult(
                 new ActivityResultContracts.RequestPermission(), granted -> {
                     if (!granted) {
-                        SwitchPreferenceCompat daily = findPreference(AppPrefs.KEY_DAILY);
-                        if (daily != null) daily.setChecked(false);
+                        SwitchPreferenceCompat asked = findPreference(askedFor);
+                        if (asked != null) asked.setChecked(false);
+                        PushTopics.sync(requireContext());
                         Toast.makeText(requireContext(), R.string.notification_permission_denied, Toast.LENGTH_LONG).show();
                     }
                 });
@@ -73,6 +80,11 @@ public class SettingsActivity extends AppCompatActivity {
         public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
             setPreferencesFromResource(R.xml.preferences, rootKey);
             Context context = requireContext();
+
+            findPreference("account").setOnPreferenceClickListener(pref -> {
+                AccountSheet.show(requireActivity());
+                return true;
+            });
 
             ListPreference language = findPreference(AppPrefs.KEY_LANGUAGE);
             // Android 13+ also lets the user change it in the system settings.
@@ -94,10 +106,15 @@ public class SettingsActivity extends AppCompatActivity {
                     // Start from today's rates so the first notification is for genuinely new ones.
                     List<Response> cached = AppPrefs.getCachedRates(context);
                     if (cached != null) AppPrefs.setLastNotifiedDate(context, cached.get(0).getDate());
-                    if (Build.VERSION.SDK_INT >= 33 && !Notifier.canNotify(context)) {
-                        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
-                    }
+                    askPermissionFor(AppPrefs.KEY_DAILY);
                 }
+                return true;
+            });
+
+            findPreference(AppPrefs.KEY_NEWS).setOnPreferenceChangeListener((pref, value) -> {
+                if ((Boolean) value) askPermissionFor(AppPrefs.KEY_NEWS);
+                // The new value is saved right after this listener.
+                requireView().post(() -> PushTopics.sync(context));
                 return true;
             });
 
@@ -128,8 +145,14 @@ public class SettingsActivity extends AppCompatActivity {
                         open(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.privacy_policy_url)))));
             }
 
-            findPreference("telegram").setOnPreferenceClickListener(pref ->
-                    open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/ComplexProgrammer"))));
+            findPreference("rate_app").setOnPreferenceClickListener(pref -> {
+                Links.openStorePage(context);
+                return true;
+            });
+            findPreference("share_app").setOnPreferenceClickListener(pref -> {
+                Links.shareApp(context);
+                return true;
+            });
             findPreference("email").setOnPreferenceClickListener(pref ->
                     open(new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + getString(R.string.email)))
                             .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name) + " " + versionName(context))));
@@ -138,9 +161,16 @@ public class SettingsActivity extends AppCompatActivity {
             findPreference("version").setSummary(getString(R.string.version, versionName(context)));
         }
 
+        private void askPermissionFor(String key) {
+            if (Build.VERSION.SDK_INT < 33 || Notifier.canNotify(requireContext())) return;
+            askedFor = key;
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+
         @Override
         public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
             super.onViewCreated(view, savedInstanceState);
+            Account.get(requireContext()).changes().observe(getViewLifecycleOwner(), change -> updateSummaries());
             setDivider(null);
             setDividerHeight(0);
             RecyclerView list = getListView();
@@ -180,6 +210,11 @@ public class SettingsActivity extends AppCompatActivity {
         private void updateSummaries() {
             Context context = getContext();
             if (context == null) return;
+            Account account = Account.get(context);
+            Preference profile = findPreference("account");
+            profile.setTitle(account.isSignedIn() ? account.name() : getString(R.string.sign_in));
+            profile.setSummary(account.isSignedIn()
+                    ? getString(R.string.account_summary, account.providers()) : getString(R.string.sign_in_summary));
             int alerts = AppPrefs.getAlerts(context).size();
             findPreference(AppPrefs.KEY_ALERTS).setSummary(alerts == 0
                     ? getString(R.string.pref_alerts_empty)

@@ -33,6 +33,7 @@ import exchangerates.complexprogrammer.uz.ads.AdManager;
 import exchangerates.complexprogrammer.uz.models.HistoryPoint;
 import exchangerates.complexprogrammer.uz.models.RateAlert;
 import exchangerates.complexprogrammer.uz.models.Response;
+import exchangerates.complexprogrammer.uz.services.Account;
 import exchangerates.complexprogrammer.uz.services.AppPrefs;
 import exchangerates.complexprogrammer.uz.services.Flags;
 import exchangerates.complexprogrammer.uz.services.Formatters;
@@ -101,6 +102,7 @@ public class DetailActivity extends AppCompatActivity {
             amount = savedInstanceState.getDouble(STATE_AMOUNT);
             periodId = savedInstanceState.getInt(STATE_PERIOD, periodId);
         }
+        if (savedInstanceState == null) AppPrefs.countCurrencyOpened(this);
         bindSummary();
         bindConverter(amount);
         bindChart();
@@ -115,6 +117,13 @@ public class DetailActivity extends AppCompatActivity {
         outState.putBoolean(STATE_REVERSED, reversed);
         outState.putDouble(STATE_AMOUNT, topInput.getValue());
         outState.putInt(STATE_PERIOD, periodId);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Favorites and alerts may have changed here.
+        Account.get(this).syncIfNeeded();
     }
 
     @Override

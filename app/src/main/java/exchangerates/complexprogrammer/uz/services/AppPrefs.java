@@ -23,6 +23,7 @@ public class AppPrefs {
     public static final String KEY_LANGUAGE = "language";
     public static final String KEY_THEME = "theme";
     public static final String KEY_DAILY = "daily_notification";
+    public static final String KEY_NEWS = "news_notification";
     public static final String KEY_ALERTS = "alerts";
     public static final String KEY_AD_FREE = "ad_free";
 
@@ -31,6 +32,11 @@ public class AppPrefs {
     private static final String KEY_AD_FREE_UNTIL = "ad_free_until";
     private static final String KEY_CACHED_RATES = "cached_rates";
     private static final String KEY_LAST_NOTIFIED_DATE = "last_notified_date";
+    private static final String KEY_PUSH_TOPIC = "push_topic";
+    private static final String KEY_NOTIFICATIONS_ASKED = "notifications_asked";
+    private static final String KEY_UPDATE_ASKED_AT = "update_asked_at";
+    private static final String KEY_REVIEW_ASKED_AT = "review_asked_at";
+    private static final String KEY_CURRENCIES_OPENED = "currencies_opened";
     private static final String KEY_LANGUAGE_MIGRATED = "language_migrated";
 
     private static final Gson gson = new Gson();
@@ -74,13 +80,23 @@ public class AppPrefs {
 
     public static Set<String> getFavorites(Context context) {
         Set<String> stored = get(context).getStringSet(KEY_FAVORITES, null);
-        if (stored == null) {
-            // Sensible default so the most used currencies are on top from the first launch.
-            Set<String> defaults = new HashSet<>();
-            Collections.addAll(defaults, "USD", "EUR", "RUB");
-            return defaults;
-        }
-        return new HashSet<>(stored);
+        return stored == null ? defaultFavorites() : new HashSet<>(stored);
+    }
+
+    /** Sensible default so the most used currencies are on top from the first launch. */
+    static Set<String> defaultFavorites() {
+        Set<String> defaults = new HashSet<>();
+        Collections.addAll(defaults, "USD", "EUR", "RUB");
+        return defaults;
+    }
+
+    /** False until the user changes the default list. */
+    static boolean hasOwnFavorites(Context context) {
+        return get(context).contains(KEY_FAVORITES);
+    }
+
+    static void setFavorites(Context context, Set<String> favorites) {
+        get(context).edit().putStringSet(KEY_FAVORITES, new HashSet<>(favorites)).apply();
     }
 
     public static boolean toggleFavorite(Context context, String ccy) {
@@ -110,9 +126,7 @@ public class AppPrefs {
 
     public static void addAlert(Context context, RateAlert alert) {
         List<RateAlert> alerts = getAlerts(context);
-        for (RateAlert existing : alerts) {
-            if (existing.ccy.equals(alert.ccy) && existing.above == alert.above && existing.value == alert.value) return;
-        }
+        if (alerts.contains(alert)) return;
         alerts.add(alert);
         setAlerts(context, alerts);
     }
@@ -129,6 +143,52 @@ public class AppPrefs {
 
     public static void setLastNotifiedDate(Context context, String date) {
         get(context).edit().putString(KEY_LAST_NOTIFIED_DATE, date).apply();
+    }
+
+    public static boolean isNewsEnabled(Context context) {
+        return get(context).getBoolean(KEY_NEWS, true);
+    }
+
+    /** Language topic the phone is subscribed to, "" for none, null when unknown. */
+    public static String getPushTopic(Context context) {
+        return get(context).getString(KEY_PUSH_TOPIC, null);
+    }
+
+    public static void setPushTopic(Context context, String topic) {
+        get(context).edit().putString(KEY_PUSH_TOPIC, topic).apply();
+    }
+
+    /** True only the first time: the system question must not come back at every start. */
+    public static boolean shouldAskNotifications(Context context) {
+        if (get(context).getBoolean(KEY_NOTIFICATIONS_ASKED, false)) return false;
+        get(context).edit().putBoolean(KEY_NOTIFICATIONS_ASKED, true).apply();
+        return true;
+    }
+
+    // Update and review prompts
+
+    public static long getUpdateAskedAt(Context context) {
+        return get(context).getLong(KEY_UPDATE_ASKED_AT, 0);
+    }
+
+    public static void setUpdateAskedAt(Context context, long time) {
+        get(context).edit().putLong(KEY_UPDATE_ASKED_AT, time).apply();
+    }
+
+    public static long getReviewAskedAt(Context context) {
+        return get(context).getLong(KEY_REVIEW_ASKED_AT, 0);
+    }
+
+    public static void setReviewAskedAt(Context context, long time) {
+        get(context).edit().putLong(KEY_REVIEW_ASKED_AT, time).apply();
+    }
+
+    public static int getCurrenciesOpened(Context context) {
+        return get(context).getInt(KEY_CURRENCIES_OPENED, 0);
+    }
+
+    public static void countCurrencyOpened(Context context) {
+        get(context).edit().putInt(KEY_CURRENCIES_OPENED, getCurrenciesOpened(context) + 1).apply();
     }
 
     // Ads

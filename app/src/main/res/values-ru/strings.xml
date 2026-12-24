@@ -78,7 +78,6 @@
     <string name="pref_privacy">Настройки конфиденциальности рекламы</string>
     <string name="pref_privacy_policy">Политика конфиденциальности</string>
     <string name="privacy_policy_url">https://complexprogrammer.uz/privacy/</string>
-    <string name="telegram">Telegram-канал</string>
     <string name="version">Версия %s</string>
     <string name="send_me_bugs">Предложения и ошибки</string>
     <string name="site_url">www.complexprogrammer.uz</string>
@@ -101,4 +100,42 @@
     <string name="alert_already_below">Курс уже ниже этого значения</string>
     <string name="chart_min">Минимум</string>
     <string name="chart_max">Максимум</string>
+
+    <!-- Account, messages, links -->
+    <string name="sign_in">Войти в аккаунт</string>
+    <string name="sign_in_summary">Через Telegram или Google</string>
+    <string name="sign_in_text">Избранные валюты и уведомления о курсе сохранятся в аккаунте и появятся на всех ваших устройствах.</string>
+    <string name="sign_in_telegram">Войти через Telegram</string>
+    <string name="sign_in_google">Войти через Google</string>
+    <string name="account_summary">%s · избранное и уведомления сохраняются</string>
+    <string name="account_text">Избранные валюты и уведомления о курсе хранятся в этом аккаунте.</string>
+    <string name="signed_in">Вы вошли в аккаунт</string>
+    <string name="sign_out">Выйти</string>
+    <string name="signed_out">Вы вышли из аккаунта</string>
+    <string name="delete_account">Удалить аккаунт</string>
+    <string name="delete_account_text">Аккаунт и все его данные на complexprogrammer.uz будут удалены навсегда, включая результаты в других наших приложениях и играх. Избранное и уведомления на этом телефоне останутся.</string>
+    <string name="account_deleted">Аккаунт удалён</string>
+    <string name="account_failed">Не получилось. Попробуйте ещё раз.</string>
+    <string name="no_browser">На телефоне не найден браузер</string>
+    <string name="messages">Сообщения</string>
+    <string name="messages_new">Сообщения, новых: %d</string>
+    <string name="messages_empty">Сообщений пока нет</string>
+    <string name="messages_error">Не удалось загрузить сообщения. Потяните вниз, чтобы повторить.</string>
+    <string name="message_new">Новое</string>
+    <string name="message_open">Открыть</string>
+    <string name="pref_news">Новости и объявления</string>
+    <string name="pref_news_summary">Сообщения о приложении и новых возможностях</string>
+    <string name="cat_social">Мы в соцсетях</string>
+    <string name="social_channel">Telegram-канал</string>
+    <string name="social_group">Telegram-группа</string>
+    <string name="social_bot">Telegram-бот</string>
+    <string name="social_youtube">YouTube</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_advertise">Реклама у нас</string>
+    <string name="rate_app">Оценить приложение</string>
+    <string name="rate_app_summary">В Google Play</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="share_app_text">Курсы Центрального банка Узбекистана, конвертер и уведомления о курсе:</string>
+    <string name="update_ready">Новая версия готова</string>
+    <string name="update_restart">Перезапустить</string>
 </resources>
