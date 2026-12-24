@@ -31,8 +31,6 @@ public class AppPrefs {
     private static final String KEY_AD_FREE_UNTIL = "ad_free_until";
     private static final String KEY_CACHED_RATES = "cached_rates";
     private static final String KEY_LAST_NOTIFIED_DATE = "last_notified_date";
-    private static final String KEY_DETAIL_OPENS = "detail_opens";
-    private static final String KEY_LAST_FULLSCREEN_AD = "last_fullscreen_ad";
     private static final String KEY_LANGUAGE_MIGRATED = "language_migrated";
 
     private static final Gson gson = new Gson();
@@ -138,20 +136,6 @@ public class AppPrefs {
 
     public static void setAdFreeUntil(Context context, long time) {
         get(context).edit().putLong(KEY_AD_FREE_UNTIL, time).apply();
-    }
-
-    public static int incrementDetailOpens(Context context) {
-        int count = get(context).getInt(KEY_DETAIL_OPENS, 0) + 1;
-        get(context).edit().putInt(KEY_DETAIL_OPENS, count).apply();
-        return count;
-    }
-
-    public static long getLastFullscreenAd(Context context) {
-        return get(context).getLong(KEY_LAST_FULLSCREEN_AD, 0);
-    }
-
-    public static void setLastFullscreenAd(Context context, long time) {
-        get(context).edit().putLong(KEY_LAST_FULLSCREEN_AD, time).apply();
     }
 
     // Offline cache

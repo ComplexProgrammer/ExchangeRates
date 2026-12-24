@@ -74,6 +74,7 @@
     <string name="pref_ad_free">Remove ads for 24 hours</string>
     <string name="pref_ad_free_summary">Watch one short video</string>
     <string name="pref_ad_free_active">Ads are off until %s</string>
+    <string name="ad_label">Advertisement</string>
     <string name="ad_not_ready">The video isn\'t ready yet. Try again in a moment.</string>
     <string name="pref_privacy">Ad privacy settings</string>
     <string name="pref_privacy_policy">Privacy policy</string>

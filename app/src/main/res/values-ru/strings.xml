@@ -74,6 +74,7 @@
     <string name="pref_ad_free">24 часа без рекламы</string>
     <string name="pref_ad_free_summary">Посмотрите одно короткое видео</string>
     <string name="pref_ad_free_active">Реклама отключена до %s</string>
+    <string name="ad_label">Реклама</string>
     <string name="ad_not_ready">Видео ещё не готово. Попробуйте чуть позже.</string>
     <string name="pref_privacy">Настройки конфиденциальности рекламы</string>
     <string name="pref_privacy_policy">Политика конфиденциальности</string>

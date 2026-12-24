@@ -25,9 +25,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 
-import com.google.android.ads.nativetemplates.TemplateView;
-import com.google.android.gms.ads.AdLoader;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -90,10 +87,9 @@ public class DetailActivity extends AppCompatActivity {
         bindConverter();
         bindChart();
 
-        AdManager.init(this, () -> {
-            AdManager.loadBanner(this, findViewById(R.id.ad_container));
-            loadNativeAd();
-        });
+        FrameLayout adContainer = findViewById(R.id.ad_container);
+        AdManager.hideBannerWithKeyboard(this, adContainer);
+        AdManager.init(this, () -> AdManager.loadBanner(this, adContainer));
     }
 
     private void bindSummary() {
@@ -314,30 +310,5 @@ public class DetailActivity extends AppCompatActivity {
                 rate.getDate());
         Intent intent = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
         startActivity(Intent.createChooser(intent, getString(R.string.share)));
-    }
-
-    // Ads
-
-    private void loadNativeAd() {
-        if (AdManager.isAdFree(this)) return;
-        TemplateView template = findViewById(R.id.native_ad);
-        new AdLoader.Builder(this, AdManager.NATIVE_ID)
-                .forNativeAd(nativeAd -> {
-                    if (isDestroyed()) {
-                        nativeAd.destroy();
-                        return;
-                    }
-                    template.setNativeAd(nativeAd);
-                    template.setVisibility(View.VISIBLE);
-                })
-                .build()
-                .loadAd(new AdRequest.Builder().build());
-    }
-
-    @Override
-    protected void onDestroy() {
-        TemplateView template = findViewById(R.id.native_ad);
-        if (template != null) template.destroyNativeAd();
-        super.onDestroy();
     }
 }

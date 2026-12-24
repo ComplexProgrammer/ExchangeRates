@@ -92,8 +92,6 @@ public class MainActivity extends AppCompatActivity implements RatesAdapter.List
 
         AdManager.init(this, () -> {
             AdManager.loadBanner(this, adContainer);
-            AdManager.preloadInterstitial(this);
-            MyApplication.onAdsReady();
         });
     }
 
@@ -204,8 +202,7 @@ public class MainActivity extends AppCompatActivity implements RatesAdapter.List
 
     @Override
     public void onRateClick(Response rate) {
-        AdManager.openWithOptionalInterstitial(this, () ->
-                startActivity(new Intent(this, DetailActivity.class).putExtra(DetailActivity.EXTRA_RATE, rate)));
+        startActivity(new Intent(this, DetailActivity.class).putExtra(DetailActivity.EXTRA_RATE, rate));
     }
 
     @Override

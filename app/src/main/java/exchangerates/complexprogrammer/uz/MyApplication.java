@@ -14,8 +14,6 @@ import exchangerates.complexprogrammer.uz.work.Notifier;
 import exchangerates.complexprogrammer.uz.work.RatesWorker;
 
 public class MyApplication extends Application implements Configuration.Provider {
-    private static AppOpenManager appOpenManager;
-
     @Override
     public void onCreate() {
         super.onCreate();
@@ -34,11 +32,6 @@ public class MyApplication extends Application implements Configuration.Provider
 
         try {
             RatesWorker.schedule(this);
-        } catch (Exception ignored) {
-        }
-
-        try {
-            appOpenManager = new AppOpenManager(this);
         } catch (Exception ignored) {
         }
     }
@@ -63,11 +56,6 @@ public class MyApplication extends Application implements Configuration.Provider
                 mode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
         }
         AppCompatDelegate.setDefaultNightMode(mode);
-    }
-
-    /** Called once ads are allowed, so the first app open ad is ready for the next return to the app. */
-    public static void onAdsReady() {
-        if (appOpenManager != null) appOpenManager.fetchAd();
     }
 
     private static String currentProcessName() {

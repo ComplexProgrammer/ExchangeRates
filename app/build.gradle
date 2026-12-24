@@ -12,8 +12,8 @@ android {
         applicationId "exchangerates.complexprogrammer.uz"
         minSdk 24
         targetSdk 36
-        versionCode 29
-        versionName "3.0.3"
+        versionCode 30
+        versionName "3.0.4"
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -53,7 +53,6 @@ dependencies {
     // Ads
     implementation 'com.google.android.gms:play-services-ads:22.4.0'
     implementation 'com.google.android.ump:user-messaging-platform:2.2.0'
-    implementation project(path: ':nativetemplates')
 
     // Firebase
     implementation platform('com.google.firebase:firebase-bom:32.3.1')
@@ -71,7 +70,6 @@ dependencies {
     implementation 'androidx.work:work-runtime:2.8.1'
     // WorkManager's API exposes ListenableFuture; an ad SDK pins the empty listenablefuture artifact.
     implementation 'com.google.guava:guava:31.1-android'
-    implementation 'androidx.lifecycle:lifecycle-process:2.6.2'
 
     // Network
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
