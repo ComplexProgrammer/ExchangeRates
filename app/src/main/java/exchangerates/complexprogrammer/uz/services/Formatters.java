@@ -5,6 +5,9 @@ import android.content.Context;
 import androidx.annotation.ColorRes;
 import androidx.annotation.DrawableRes;
 
+import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -23,7 +26,7 @@ public class Formatters {
     private static Locale numberLocale(Context context) {
         Locale locale = LocaleHelper.getLocale(context);
         // Java has thin data for Uzbek; Russian conventions (space grouping, comma decimal) match local usage.
-        return "uz".equals(locale.getLanguage()) ? new Locale("ru") : locale;
+        return "uz".equals(locale.getLanguage()) ? Locale.forLanguageTag("ru") : locale;
     }
 
     private static DecimalFormat decimal(Context context, int fraction) {
@@ -52,6 +55,7 @@ public class Formatters {
 
     public static String signedPercent(Context context, double value) {
         String text = decimal(context, 2).format(Math.abs(value)) + "%";
+        if (Math.abs(value) < 0.005) return text; // "−0,00%" reads as a mistake
         if (value > 0) return "+" + text;
         if (value < 0) return "−" + text;
         return text;
@@ -67,21 +71,18 @@ public class Formatters {
         return rate.getNominalValue() + " " + rate.getCcy();
     }
 
-    /** Amount typed by the user, accepting "1 000,5", "1000.5" etc. Returns NaN when invalid. */
-    public static double parseAmount(Context context, String text) {
-        String cleaned = text.replace(" ", "").replace(" ", "").replace(" ", "").replace(',', '.');
-        if (cleaned.isEmpty()) return Double.NaN;
-        try {
-            return Double.parseDouble(cleaned);
-        } catch (NumberFormatException e) {
-            return Double.NaN;
-        }
+    public static char decimalSeparator(Context context) {
+        return DecimalFormatSymbols.getInstance(numberLocale(context)).getDecimalSeparator();
     }
 
-    /** Converter output: no grouping so it can be edited again, up to 2 decimals. */
-    public static String plainAmount(Context context, double value) {
-        DecimalFormat format = new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(numberLocale(context)));
-        return format.format(value);
+    /**
+     * Converter value as "1234.56". Below 1 it keeps four significant digits instead of two decimals,
+     * otherwise one so'm in dollars would show as 0.
+     */
+    public static String plain(double value) {
+        BigDecimal number = BigDecimal.valueOf(value);
+        number = Math.abs(value) >= 1 ? number.setScale(2, RoundingMode.HALF_UP) : number.round(new MathContext(4));
+        return number.signum() == 0 ? "0" : number.stripTrailingZeros().toPlainString();
     }
 
     public static Date parseApiDate(String date) {
@@ -109,6 +110,13 @@ public class Formatters {
         if (diff > 0) return R.color.rate_up;
         if (diff < 0) return R.color.rate_down;
         return R.color.rate_flat;
+    }
+
+    @ColorRes
+    public static int trendContainerColor(double diff) {
+        if (diff > 0) return R.color.rate_up_container;
+        if (diff < 0) return R.color.rate_down_container;
+        return R.color.rate_flat_container;
     }
 
     @DrawableRes

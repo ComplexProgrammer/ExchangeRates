@@ -71,11 +71,12 @@ public class RatesWorker extends Worker {
         List<RateAlert> remaining = new ArrayList<>();
         for (RateAlert alert : alerts) {
             Response rate = RatesRepository.find(rates, alert.ccy);
-            if (rate != null && alert.isTriggeredBy(rate.getRateValue())) {
-                Notifier.showAlert(context, alert, rate);
-            } else {
-                remaining.add(alert);
+            if (rate != null && alert.isTriggeredBy(rate.getRateValue())
+                    && Notifier.showAlert(context, alert, rate)) {
+                continue;
             }
+            // Not reached yet, or notifications are off: the alert stays.
+            remaining.add(alert);
         }
         if (remaining.size() != alerts.size()) AppPrefs.setAlerts(context, remaining);
     }

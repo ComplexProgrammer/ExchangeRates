@@ -1,53 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.ExchangeRates.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="12dp"
-    android:layout_marginVertical="4dp"
+    android:layout_marginTop="1.5dp"
+    android:layout_marginBottom="1.5dp"
     android:clickable="true"
     android:focusable="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="72dp"
-        android:paddingVertical="10dp"
-        android:paddingStart="14dp"
+        android:minHeight="76dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:paddingStart="16dp"
         android:paddingEnd="4dp">
 
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/flag"
-            android:layout_width="40dp"
-            android:layout_height="28dp"
-            android:importantForAccessibility="no"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_flag_placeholder"
+            style="@style/Widget.ExchangeRates.Flag"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_flag_placeholder" />
 
         <TextView
             android:id="@+id/code"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="14dp"
             android:layout_marginEnd="8dp"
             android:maxLines="1"
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="@color/text_primary"
-            android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@id/name"
             app:layout_constraintEnd_toStartOf="@id/rate"
             app:layout_constraintStart_toEndOf="@id/flag"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed" />
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="1 USD" />
 
         <TextView
             android:id="@+id/name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:layout_marginEnd="8dp"
             android:ellipsize="end"
             android:maxLines="1"
@@ -56,31 +56,30 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/diff"
             app:layout_constraintStart_toStartOf="@id/code"
-            app:layout_constraintTop_toBottomOf="@id/code" />
+            app:layout_constraintTop_toBottomOf="@id/code"
+            tools:text="US Dollar" />
 
         <TextView
             android:id="@+id/rate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textAppearance="@style/TextAppearance.ExchangeRates.Rate"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="@color/text_primary"
             app:layout_constraintBottom_toTopOf="@id/diff"
             app:layout_constraintEnd_toStartOf="@id/favorite"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed" />
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="12 064,88" />
 
         <TextView
             android:id="@+id/diff"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:drawablePadding="4dp"
-            android:gravity="center_vertical"
-            android:maxLines="1"
-            android:textAppearance="?attr/textAppearanceBodySmall"
+            style="@style/Widget.ExchangeRates.Pill"
+            android:layout_marginTop="4dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="@id/rate"
-            app:layout_constraintTop_toBottomOf="@id/rate" />
+            app:layout_constraintTop_toBottomOf="@id/rate"
+            tools:text="+6,84 (+0,06%)" />
 
         <ImageButton
             android:id="@+id/favorite"

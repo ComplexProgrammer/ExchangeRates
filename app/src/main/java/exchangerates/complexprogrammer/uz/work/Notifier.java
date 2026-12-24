@@ -10,6 +10,7 @@ import android.os.Build;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.app.TaskStackBuilder;
 import androidx.core.content.ContextCompat;
 
 import java.util.List;
@@ -66,29 +67,33 @@ public class Notifier {
                 .setAutoCancel(true));
     }
 
-    static void showAlert(Context base, RateAlert alert, Response rate) {
+    /** Returns false when notifications are off, so the caller can keep the alert for later. */
+    static boolean showAlert(Context base, RateAlert alert, Response rate) {
         Context context = LocaleHelper.localized(base);
         String text = context.getString(alert.above ? R.string.alert_triggered_above : R.string.alert_triggered_below,
                 Formatters.nominal(rate), Formatters.money(context, alert.value),
                 Formatters.moneyWithUnit(context, rate.getRateValue()));
-        Intent intent = new Intent(context, DetailActivity.class).putExtra(DetailActivity.EXTRA_RATE, rate);
+        Intent intent = DetailActivity.intent(context, rate.getCcy());
         int id = 100 + Math.abs((alert.ccy + alert.value).hashCode() % 10000);
-        notify(context, id, new NotificationCompat.Builder(context, CHANNEL_ALERTS)
+        // Back from the currency leads to the list, not out of the app.
+        PendingIntent open = TaskStackBuilder.create(context).addNextIntentWithParentStack(intent)
+                .getPendingIntent(id, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        return notify(context, id, new NotificationCompat.Builder(context, CHANNEL_ALERTS)
                 .setSmallIcon(R.drawable.ic_stat_rates)
                 .setContentTitle(context.getString(R.string.alert_set))
                 .setContentText(text)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setContentIntent(PendingIntent.getActivity(context, id, intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
+                .setContentIntent(open)
                 .setAutoCancel(true));
     }
 
     @SuppressLint("MissingPermission")
-    private static void notify(Context context, int id, NotificationCompat.Builder builder) {
-        if (!canNotify(context)) return;
+    private static boolean notify(Context context, int id, NotificationCompat.Builder builder) {
+        if (!canNotify(context)) return false;
         builder.setColor(ContextCompat.getColor(context, R.color.brand));
         NotificationManagerCompat.from(context).notify(id, builder.build());
+        return true;
     }
 
     public static boolean canNotify(Context context) {

@@ -7,7 +7,17 @@ import android.os.Looper;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.google.gson.Gson;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -19,6 +29,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import exchangerates.complexprogrammer.uz.models.HistoryPoint;
 import exchangerates.complexprogrammer.uz.models.Response;
@@ -51,7 +62,14 @@ public class RatesRepository {
         }
     }
 
-    private static final Map<String, List<HistoryPoint>> historyCache = new HashMap<>();
+    /** History as kept on disk. Valid for the day it was loaded on. */
+    static class StoredHistory {
+        String day;
+        List<HistoryPoint> points;
+    }
+
+    private static final Map<String, StoredHistory> historyCache = new HashMap<>();
+    private static final Gson gson = new Gson();
 
     public static void fetch(Context context, RatesCallback callback) {
         Context app = context.getApplicationContext();
@@ -143,19 +161,24 @@ public class RatesRepository {
 
     /**
      * Loads rate history from the Central Bank archive, one request per sampled date.
-     * Results are kept in memory for the session.
+     * A complete result is kept in memory and on disk until the next day.
      */
     public static void history(Context context, String ccy, Period period, HistoryCallback callback) {
-        String key = ccy + "/" + period.name();
-        List<HistoryPoint> cached = historyCache.get(key);
-        if (cached != null) {
-            callback.onHistory(cached);
+        SimpleDateFormat requestFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        Calendar calendar = Calendar.getInstance();
+        String today = requestFormat.format(calendar.getTime());
+        String key = ccy + "_" + period.name();
+        File file = new File(context.getApplicationContext().getCacheDir(), "history_" + key + ".json");
+
+        StoredHistory stored = historyCache.get(key);
+        if (stored == null) stored = readHistory(file);
+        if (stored != null && today.equals(stored.day)) {
+            historyCache.put(key, stored);
+            callback.onHistory(stored.points);
             return;
         }
 
-        SimpleDateFormat requestFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
         List<String> dates = new ArrayList<>();
-        Calendar calendar = Calendar.getInstance();
         for (int i = 0; i < period.points; i++) {
             dates.add(requestFormat.format(calendar.getTime()));
             calendar.add(Calendar.DAY_OF_YEAR, -period.stepDays);
@@ -164,6 +187,7 @@ public class RatesRepository {
         // Keyed by the rate's own date, so weekends that repeat Friday's rate collapse into one point.
         Map<Long, Double> byDate = Collections.synchronizedMap(new LinkedHashMap<>());
         int[] remaining = {dates.size()};
+        AtomicInteger failed = new AtomicInteger();
         Handler main = new Handler(Looper.getMainLooper());
         Runnable finish = () -> {
             if (--remaining[0] > 0) return;
@@ -174,8 +198,15 @@ public class RatesRepository {
                 }
             }
             Collections.sort(points, (a, b) -> Long.compare(a.time, b.time));
-            if (points.size() >= 2) {
-                historyCache.put(key, points);
+            // With many days missing the line would mislead, so that counts as an error.
+            if (points.size() >= 2 && failed.get() <= dates.size() / 4) {
+                if (failed.get() == 0) {
+                    StoredHistory complete = new StoredHistory();
+                    complete.day = today;
+                    complete.points = points;
+                    historyCache.put(key, complete);
+                    writeHistory(file, complete);
+                }
                 callback.onHistory(points);
             } else {
                 callback.onHistory(null);
@@ -188,7 +219,9 @@ public class RatesRepository {
                 @Override
                 public void onResponse(@NonNull Call<List<Response>> call, @NonNull retrofit2.Response<List<Response>> response) {
                     List<Response> body = response.body();
-                    if (response.isSuccessful() && body != null && !body.isEmpty()) {
+                    if (!response.isSuccessful() || body == null) {
+                        failed.incrementAndGet();
+                    } else if (!body.isEmpty()) {
                         Response rate = body.get(0);
                         Date parsed = Formatters.parseApiDate(rate.getDate());
                         if (parsed != null && rate.getRateValue() > 0) {
@@ -200,9 +233,28 @@ public class RatesRepository {
 
                 @Override
                 public void onFailure(@NonNull Call<List<Response>> call, @NonNull Throwable t) {
+                    failed.incrementAndGet();
                     main.post(finish);
                 }
             });
+        }
+    }
+
+    @Nullable
+    private static StoredHistory readHistory(File file) {
+        if (!file.exists()) return null;
+        try (Reader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
+            StoredHistory stored = gson.fromJson(reader, StoredHistory.class);
+            return stored == null || stored.day == null || stored.points == null || stored.points.size() < 2 ? null : stored;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static void writeHistory(File file, StoredHistory history) {
+        try (Writer writer = new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8)) {
+            gson.toJson(history, writer);
+        } catch (IOException ignored) {
         }
     }
 }

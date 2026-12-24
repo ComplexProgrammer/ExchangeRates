@@ -1,29 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#2F6EA8</color>
-    <color name="brand_dark">#1E4E7C</color>
-    <color name="brand_container">#D6E6F5</color>
-    <color name="on_brand_container">#0D2D4A</color>
-    <color name="accent">#00897B</color>
-
-    <color name="background">#F4F6F9</color>
+    <color name="brand">#1F4FD8</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="brand_container">#DDE5FF</color>
+    <color name="on_brand_container">#0A1F5C</color>
+    <color name="background">#F3F5FB</color>
     <color name="surface">#FFFFFF</color>
-    <color name="text_primary">#1B1F24</color>
-    <color name="text_secondary">#5E6670</color>
-    <color name="divider">#E1E5EA</color>
-
-    <color name="rate_up">#1B873F</color>
-    <color name="rate_down">#C62828</color>
-    <color name="rate_flat">#6B7280</color>
-    <color name="favorite">#F2A900</color>
-
-    <color name="offline_banner">#FFF4CE</color>
+    <color name="surface_high">#E8ECF7</color>
+    <color name="text_primary">#0F1730</color>
+    <color name="text_secondary">#565F78</color>
+    <color name="divider">#DCE1EE</color>
+    <color name="outline">#79829C</color>
+    <color name="rate_up">#0B7346</color>
+    <color name="rate_up_container">#D9F5E6</color>
+    <color name="rate_down">#B9252B</color>
+    <color name="rate_down_container">#FDE3E1</color>
+    <color name="rate_flat">#565F78</color>
+    <color name="rate_flat_container">#E8ECF7</color>
+    <color name="favorite">#C98A00</color>
+    <color name="offline_banner">#FFF1CC</color>
     <color name="on_offline_banner">#5C4500</color>
+    <color name="widget_background">#FFFFFF</color>
+    <color name="widget_text">#0F1730</color>
+    <color name="widget_text_secondary">#565F78</color>
 
-    <color name="widget_background">#F2FFFFFF</color>
-    <color name="widget_text">#1B1F24</color>
-    <color name="widget_text_secondary">#5E6670</color>
+    <!-- The hero card is dark in both themes, so its colors have no night variant. -->
+    <color name="hero_start">#0A193A</color>
+    <color name="hero_end">#2350C4</color>
+    <color name="hero_text">#FFFFFF</color>
+    <color name="hero_text_secondary">#C3CFF0</color>
+    <color name="hero_pill">#29FFFFFF</color>
+    <color name="hero_up">#6BEFAE</color>
+    <color name="hero_down">#FFB1AC</color>
+    <color name="hero_line">#FFD166</color>
 
-    <color name="white">#FFFFFFFF</color>
-    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFF</color>
 </resources>

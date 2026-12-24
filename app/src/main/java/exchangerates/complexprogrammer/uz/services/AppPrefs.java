@@ -110,6 +110,9 @@ public class AppPrefs {
 
     public static void addAlert(Context context, RateAlert alert) {
         List<RateAlert> alerts = getAlerts(context);
+        for (RateAlert existing : alerts) {
+            if (existing.ccy.equals(alert.ccy) && existing.above == alert.above && existing.value == alert.value) return;
+        }
         alerts.add(alert);
         setAlerts(context, alerts);
     }

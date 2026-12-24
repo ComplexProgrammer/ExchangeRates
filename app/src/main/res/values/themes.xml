@@ -1,20 +1,41 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
 
     <style name="Theme.ExchangeRates" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/on_brand</item>
         <item name="colorPrimaryContainer">@color/brand_container</item>
         <item name="colorOnPrimaryContainer">@color/on_brand_container</item>
-        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondary">@color/brand</item>
+        <item name="colorOnSecondary">@color/on_brand</item>
         <item name="colorSecondaryContainer">@color/brand_container</item>
         <item name="colorOnSecondaryContainer">@color/on_brand_container</item>
         <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/text_primary</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_high</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_high</item>
+        <item name="colorOutline">@color/outline</item>
         <item name="colorOutlineVariant">@color/divider</item>
-        <item name="android:statusBarColor">@color/background</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">@bool/light_system_bars</item>
+
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.ExchangeRates.Display</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.ExchangeRates.Headline</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.ExchangeRates.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.ExchangeRates.Title</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.ExchangeRates.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.ExchangeRates.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.ExchangeRates.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.ExchangeRates.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.ExchangeRates.Label</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.ExchangeRates.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.ExchangeRates.LabelSmall</item>
+
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.ExchangeRates.BottomSheet</item>
     </style>
 
     <style name="Theme.ExchangeRates.Starting" parent="Theme.SplashScreen">
@@ -23,12 +44,146 @@
         <item name="postSplashScreenTheme">@style/Theme.ExchangeRates</item>
     </style>
 
-    <style name="TextAppearance.ExchangeRates.Rate" parent="TextAppearance.Material3.TitleMedium">
+    <!-- Lets the alert sheet move above the keyboard. -->
+    <style name="ThemeOverlay.ExchangeRates.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+    <!-- Type: Inter, with equal-width digits so rates line up. -->
+    <style name="TextAppearance.ExchangeRates.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
         <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/inter_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.ExchangeRates.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Shapes -->
+    <style name="ShapeAppearance.ExchangeRates.Flag" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">7dp</item>
     </style>
 
     <style name="Widget.ExchangeRates.Card" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">@color/surface</item>
-        <item name="cardCornerRadius">14dp</item>
+        <item name="cardCornerRadius">28dp</item>
+    </style>
+
+    <style name="Widget.ExchangeRates.Field" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/surface_high</item>
+        <item name="cardCornerRadius">20dp</item>
+    </style>
+
+    <style name="Widget.ExchangeRates.Flag" parent="">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:scaleType">centerCrop</item>
+        <item name="android:padding">0.5dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.ExchangeRates.Flag</item>
+        <item name="strokeColor">@color/divider</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.ExchangeRates.Pill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_pill</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+    </style>
+
+    <style name="Widget.ExchangeRates.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+    </style>
+
+    <style name="Widget.ExchangeRates.Segment" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="backgroundTint">@color/chip_background_high</item>
+        <item name="android:textColor">@color/chip_text</item>
     </style>
 </resources>

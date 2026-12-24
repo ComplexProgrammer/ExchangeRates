@@ -2,14 +2,13 @@ package exchangerates.complexprogrammer.uz.ads;
 
 import android.app.Activity;
 import android.content.Context;
-import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
@@ -51,8 +50,10 @@ public class AdManager {
             if (!initialized) {
                 initialized = true;
                 try {
-                    MobileAds.initialize(activity.getApplicationContext(), status -> {
-                    });
+                    // Off the main thread: initialization reads from disk.
+                    Context app = activity.getApplicationContext();
+                    new Thread(() -> MobileAds.initialize(app, status -> {
+                    })).start();
                 } catch (Exception ignored) {
                 }
             }
@@ -75,14 +76,20 @@ public class AdManager {
     public static void loadBanner(Activity activity, FrameLayout container) {
         if (activity == null || container == null || isActivityDead(activity)) return;
         if (!initialized || isAdFree(activity)) {
-            container.removeAllViews();
-            container.setVisibility(View.GONE);
+            destroyBanner(container);
             return;
         }
         if (container.getChildCount() > 0) return;
+        View parent = (View) container.getParent();
+        if (parent.getWidth() == 0) {
+            // The width left between cutout and side bars is known only after the first layout.
+            parent.post(() -> {
+                if (parent.getWidth() > 0) loadBanner(activity, container);
+            });
+            return;
+        }
         try {
-            container.setVisibility(View.VISIBLE);
-            AdSize size = adaptiveSize(activity);
+            AdSize size = adaptiveSize(activity, container);
             View banner = LayoutInflater.from(activity).inflate(R.layout.view_banner, container, false);
             FrameLayout slot = banner.findViewById(R.id.banner_slot);
             // The height is reserved up front, so a late ad cannot push controls under the user's finger.
@@ -97,37 +104,53 @@ public class AdManager {
                 public void onAdLoaded() {
                     loaded = true;
                     banner.setVisibility(View.VISIBLE);
+                    ViewCompat.requestApplyInsets(container);
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull LoadAdError error) {
                     if (!loaded) banner.setVisibility(View.GONE);
+                    ViewCompat.requestApplyInsets(container);
                 }
             });
             slot.addView(adView);
             container.addView(banner);
+            ViewCompat.requestApplyInsets(container);
             adView.loadAd(new AdRequest.Builder().build());
         } catch (Exception e) {
-            container.setVisibility(View.GONE);
+            destroyBanner(container);
         }
     }
 
-    /** Hides the banner while the keyboard is open, so it never sits between the input fields and the keys. */
-    public static void hideBannerWithKeyboard(Activity activity, FrameLayout container) {
-        ViewCompat.setOnApplyWindowInsetsListener(activity.getWindow().getDecorView(), (view, insets) -> {
-            boolean keyboard = insets.isVisible(WindowInsetsCompat.Type.ime());
-            container.setVisibility(keyboard || container.getChildCount() == 0 ? View.GONE : View.VISIBLE);
-            return ViewCompat.onApplyWindowInsets(view, insets);
-        });
+    /**
+     * Shows the container only when it holds a usable banner and the keyboard is closed, so a banner never
+     * sits between an input field and the keys. Called from the window insets pass; returns the result.
+     */
+    public static boolean updateVisibility(FrameLayout container, boolean keyboardOpen) {
+        boolean show = !keyboardOpen && container.getChildCount() > 0
+                && container.getChildAt(0).getVisibility() == View.VISIBLE;
+        container.setVisibility(show ? View.VISIBLE : View.GONE);
+        return show;
+    }
+
+    /** Releases the banner's WebView. Call from onDestroy; safe when the screen never got a layout. */
+    public static void destroyBanner(@Nullable FrameLayout container) {
+        if (container == null) return;
+        FrameLayout slot = container.findViewById(R.id.banner_slot);
+        if (slot != null && slot.getChildAt(0) instanceof AdView) ((AdView) slot.getChildAt(0)).destroy();
+        container.removeAllViews();
+        container.setVisibility(View.GONE);
+        ViewCompat.requestApplyInsets(container);
     }
 
     private static boolean isActivityDead(Activity activity) {
-        return activity.isFinishing() || (android.os.Build.VERSION.SDK_INT >= 17 && activity.isDestroyed());
+        return activity.isFinishing() || activity.isDestroyed();
     }
 
-    private static AdSize adaptiveSize(Activity activity) {
-        DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
-        int widthDp = (int) (metrics.widthPixels / metrics.density);
+    private static AdSize adaptiveSize(Activity activity, FrameLayout container) {
+        View parent = (View) container.getParent();
+        int available = parent.getWidth() - parent.getPaddingLeft() - parent.getPaddingRight();
+        int widthDp = (int) (available / activity.getResources().getDisplayMetrics().density);
         return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, widthDp);
     }
 

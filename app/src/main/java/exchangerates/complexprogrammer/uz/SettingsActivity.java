@@ -8,15 +8,21 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreferenceCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -30,6 +36,8 @@ import exchangerates.complexprogrammer.uz.models.Response;
 import exchangerates.complexprogrammer.uz.services.AppPrefs;
 import exchangerates.complexprogrammer.uz.services.Formatters;
 import exchangerates.complexprogrammer.uz.services.LocaleHelper;
+import exchangerates.complexprogrammer.uz.ui.GroupedListDecoration;
+import exchangerates.complexprogrammer.uz.ui.Screen;
 import exchangerates.complexprogrammer.uz.work.Notifier;
 
 public class SettingsActivity extends AppCompatActivity {
@@ -37,11 +45,12 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_settings);
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setNavigationOnClickListener(v -> finish());
+        toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.settings_container, new SettingsFragment())
@@ -65,7 +74,9 @@ public class SettingsActivity extends AppCompatActivity {
             setPreferencesFromResource(R.xml.preferences, rootKey);
             Context context = requireContext();
 
-            Preference language = findPreference(AppPrefs.KEY_LANGUAGE);
+            ListPreference language = findPreference(AppPrefs.KEY_LANGUAGE);
+            // Android 13+ also lets the user change it in the system settings.
+            language.setValue(LocaleHelper.getLanguage(context));
             language.setOnPreferenceChangeListener((pref, value) -> {
                 LocaleHelper.setLanguage(context, (String) value);
                 return true;
@@ -125,6 +136,39 @@ public class SettingsActivity extends AppCompatActivity {
             findPreference("site").setOnPreferenceClickListener(pref ->
                     open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://" + getString(R.string.site_url)))));
             findPreference("version").setSummary(getString(R.string.version, versionName(context)));
+        }
+
+        @Override
+        public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            setDivider(null);
+            setDividerHeight(0);
+            RecyclerView list = getListView();
+            list.setClipToPadding(false);
+            list.setVerticalScrollBarEnabled(false);
+            list.addItemDecoration(new GroupedListDecoration(requireContext()));
+            Screen.applySideMargin(list);
+            Screen.applyInsets(requireActivity().findViewById(R.id.root), list, null);
+            ViewCompat.requestApplyInsets(requireActivity().findViewById(R.id.root));
+        }
+
+        /** The library's own list dialog does not use the Material style. */
+        @Override
+        public void onDisplayPreferenceDialog(@NonNull Preference preference) {
+            if (!(preference instanceof ListPreference)) {
+                super.onDisplayPreferenceDialog(preference);
+                return;
+            }
+            ListPreference list = (ListPreference) preference;
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(list.getTitle())
+                    .setSingleChoiceItems(list.getEntries(), list.findIndexOfValue(list.getValue()), (dialog, which) -> {
+                        dialog.dismiss();
+                        String value = list.getEntryValues()[which].toString();
+                        if (!value.equals(list.getValue()) && list.callChangeListener(value)) list.setValue(value);
+                    })
+                    .setNegativeButton(R.string.cancel, null)
+                    .show();
         }
 
         @Override

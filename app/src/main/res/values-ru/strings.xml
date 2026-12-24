@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Курсы валют в Узбекистане</string>
+    <string name="app_name">Курсы валют</string>
     <string name="sum">сум</string>
 
     <!-- Main screen -->
@@ -24,7 +24,6 @@
     <string name="period_year">1 год</string>
     <string name="chart_error">Не удалось загрузить историю курса</string>
     <string name="period_change">Изменение за период: %s</string>
-    <string name="change_since_yesterday">Изменение к предыдущему курсу</string>
     <string name="share">Поделиться</string>
     <string name="share_text">%1$s = %2$s (%3$s)\nЦентральный банк Узбекистана, %4$s\nhttps://play.google.com/store/apps/details?id=exchangerates.complexprogrammer.uz</string>
 
@@ -58,7 +57,7 @@
     <string name="cat_about">О приложении</string>
     <string name="language">Язык</string>
     <string name="language_system">Как в системе</string>
-    <string name="uzbek">O\'zbek</string>
+    <string name="uzbek">Özbek</string>
     <string name="uzbekc">Ўзбек</string>
     <string name="english">English</string>
     <string name="russian">Русский</string>
@@ -81,13 +80,25 @@
     <string name="privacy_policy_url">https://complexprogrammer.uz/privacy/</string>
     <string name="telegram">Telegram-канал</string>
     <string name="version">Версия %s</string>
-    <string name="send_me_bugs">Нашли ошибку или есть идея? Напишите нам на почту.</string>
+    <string name="send_me_bugs">Предложения и ошибки</string>
     <string name="site_url">www.complexprogrammer.uz</string>
     <string name="email">complexprogrammer@mail.ru</string>
-    <string name="developer_label">Разработчик</string>
     <string name="developer">Odiljon Gaybullaev</string>
 
     <!-- Widget -->
     <string name="widget_description">Курсы USD, EUR и RUB (или ваших избранных)</string>
     <string name="widget_loading">Загрузка…</string>
+
+    <!-- Redesign -->
+    <!-- Language these resources are written in; numbers, dates and currency names follow it. -->
+    <string name="lang_tag">ru</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_favorites">Избранные</string>
+    <string name="filter_rising">Растут</string>
+    <string name="filter_falling">Падают</string>
+    <string name="favorites_empty">Избранных пока нет. Нажмите звёздочку рядом с валютой.</string>
+    <string name="alert_already_above">Курс уже выше этого значения</string>
+    <string name="alert_already_below">Курс уже ниже этого значения</string>
+    <string name="chart_min">Минимум</string>
+    <string name="chart_max">Максимум</string>
 </resources>

@@ -2,103 +2,35 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
-    android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".DetailActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="?android:attr/colorBackground" />
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingTop="4dp"
+        android:paddingBottom="16dp">
 
         <LinearLayout
+            android:id="@+id/content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="12dp"
-            android:paddingBottom="12dp">
+            android:orientation="vertical">
 
-            <!-- Rate summary -->
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.ExchangeRates.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:id="@+id/flag"
-                            android:layout_width="48dp"
-                            android:layout_height="32dp"
-                            android:importantForAccessibility="no"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_flag_placeholder" />
-
-                        <TextView
-                            android:id="@+id/nominal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:textAppearance="?attr/textAppearanceTitleMedium"
-                            android:textColor="@color/text_secondary"
-                            tools:text="1 USD =" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/rate"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:fontFeatureSettings="tnum"
-                        android:textAppearance="?attr/textAppearanceDisplaySmall"
-                        android:textColor="@color/text_primary"
-                        tools:text="11 913,35 soum" />
-
-                    <TextView
-                        android:id="@+id/diff"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:drawablePadding="6dp"
-                        android:gravity="center_vertical"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        tools:text="+14,26 (+0,12%)" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/change_since_yesterday"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="@color/text_secondary" />
-
-                    <TextView
-                        android:id="@+id/date"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
-                        android:textColor="@color/text_secondary"
-                        tools:text="Official rate as of 14.10.2026 · Central Bank of Uzbekistan" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            <include layout="@layout/view_hero" />
 
             <!-- Converter -->
             <com.google.android.material.card.MaterialCardView
@@ -113,59 +45,136 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/converter_title"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="@color/text_primary" />
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/top_layout"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/top_input"
-                            android:layout_width="match_parent"
+                        <TextView
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:digits="0123456789.,"
-                            android:fontFeatureSettings="tnum"
-                            android:imeOptions="actionDone"
-                            android:inputType="numberDecimal"
-                            android:maxLength="15"
-                            android:textSize="20sp" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:accessibilityHeading="true"
+                            android:text="@string/converter_title"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="@color/text_primary"
+                            tools:targetApi="p" />
 
-                    <ImageButton
-                        android:id="@+id/swap"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:layout_gravity="center_horizontal"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/swap"
-                        android:src="@drawable/ic_swap"
-                        app:tint="?attr/colorPrimary" />
+                        <ImageButton
+                            android:id="@+id/swap"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_swap"
+                            android:contentDescription="@string/swap"
+                            android:src="@drawable/ic_swap"
+                            app:tint="@color/on_brand" />
+                    </LinearLayout>
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/bottom_layout"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/Widget.ExchangeRates.Field"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp">
 
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/bottom_input"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:digits="0123456789.,"
-                            android:fontFeatureSettings="tnum"
-                            android:imeOptions="actionDone"
-                            android:inputType="numberDecimal"
-                            android:maxLength="18"
-                            android:textSize="20sp" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                            android:gravity="center_vertical"
+                            android:minHeight="76dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <com.google.android.material.imageview.ShapeableImageView
+                                android:id="@+id/top_flag"
+                                style="@style/Widget.ExchangeRates.Flag" />
+
+                            <TextView
+                                android:id="@+id/top_code"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:labelFor="@id/top_input"
+                                android:maxLines="1"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/text_primary" />
+
+                            <EditText
+                                android:id="@+id/top_input"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:background="@null"
+                                android:gravity="center_vertical|end"
+                                android:hint="0"
+                                android:imeOptions="actionDone|flagNoExtractUi"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal"
+                                android:maxLines="1"
+                                android:minHeight="76dp"
+                                android:saveEnabled="false"
+                                android:textAlignment="gravity"
+                                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                                android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
+                                tools:targetApi="o" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/Widget.ExchangeRates.Field"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:minHeight="76dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp">
+
+                            <com.google.android.material.imageview.ShapeableImageView
+                                android:id="@+id/bottom_flag"
+                                style="@style/Widget.ExchangeRates.Flag" />
+
+                            <TextView
+                                android:id="@+id/bottom_code"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:labelFor="@id/bottom_input"
+                                android:maxLines="1"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/text_primary" />
+
+                            <EditText
+                                android:id="@+id/bottom_input"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:background="@null"
+                                android:gravity="center_vertical|end"
+                                android:hint="0"
+                                android:imeOptions="actionDone|flagNoExtractUi"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal"
+                                android:maxLines="1"
+                                android:minHeight="76dp"
+                                android:saveEnabled="false"
+                                android:textAlignment="gravity"
+                                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                                android:textColor="@color/text_primary"
+                                android:textColorHint="@color/text_secondary"
+                                tools:targetApi="o" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -183,47 +192,56 @@
                     android:padding="16dp">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:accessibilityHeading="true"
                         android:text="@string/chart_title"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="@color/text_primary" />
+                        android:textColor="@color/text_primary"
+                        tools:targetApi="p" />
 
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/periods"
-                        android:layout_width="wrap_content"
+                    <TextView
+                        android:id="@+id/period_change"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        app:checkedChip="@id/period_month"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="4dp"
+                        android:minLines="1"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        tools:text="Change over period: +1,25%" />
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:spacing="4dp"
+                        android:id="@+id/periods"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        app:checkedButton="@id/period_month"
+                        app:innerCornerSize="10dp"
                         app:selectionRequired="true"
                         app:singleSelection="true">
 
-                        <com.google.android.material.chip.Chip
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/period_week"
-                            style="@style/Widget.Material3.Chip.Filter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            style="@style/Widget.ExchangeRates.Segment"
                             android:text="@string/period_week" />
 
-                        <com.google.android.material.chip.Chip
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/period_month"
-                            style="@style/Widget.Material3.Chip.Filter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            style="@style/Widget.ExchangeRates.Segment"
                             android:text="@string/period_month" />
 
-                        <com.google.android.material.chip.Chip
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/period_year"
-                            style="@style/Widget.Material3.Chip.Filter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            style="@style/Widget.ExchangeRates.Segment"
                             android:text="@string/period_year" />
-                    </com.google.android.material.chip.ChipGroup>
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="200dp"
-                        android:layout_marginTop="8dp">
+                        android:layout_height="210dp"
+                        android:layout_marginTop="12dp">
 
                         <exchangerates.complexprogrammer.uz.ui.LineChartView
                             android:id="@+id/chart"
@@ -238,25 +256,88 @@
                             android:indeterminate="true"
                             android:visibility="gone" />
 
-                        <TextView
+                        <LinearLayout
                             android:id="@+id/chart_error"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
-                            android:text="@string/chart_error"
-                            android:textColor="@color/text_secondary"
-                            android:visibility="gone" />
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/chart_error"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="@color/text_secondary" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/chart_retry"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="@string/retry" />
+                        </LinearLayout>
                     </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/period_change"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:id="@+id/stats"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
-                        android:visibility="gone"
-                        tools:text="Change over period: +1,25%"
-                        tools:visibility="visible" />
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_marginTop="12dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:visibility="invisible">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/chart_min"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/stat_min"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/text_primary" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/chart_max"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/stat_max"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/text_primary" />
+                        </LinearLayout>
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

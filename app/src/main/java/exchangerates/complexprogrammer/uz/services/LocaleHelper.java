@@ -2,11 +2,14 @@ package exchangerates.complexprogrammer.uz.services;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.os.Build;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
 import java.util.Locale;
+
+import exchangerates.complexprogrammer.uz.R;
 
 /** Per-app language on top of AppCompat's locale API, which also covers Android 12 and below. */
 public class LocaleHelper {
@@ -18,17 +21,20 @@ public class LocaleHelper {
                 : LocaleListCompat.forLanguageTags(tag));
     }
 
-    /** Locale the UI is shown in: the user's choice, otherwise the device language. */
+    /**
+     * Locale of the resources the context shows. Numbers, dates and currency names follow it, so they
+     * never disagree with the texts, even when the device language is not one the app is translated to.
+     */
     public static Locale getLocale(Context context) {
-        String tag = AppPrefs.getLanguage(context);
-        if ("system".equals(tag)) {
-            LocaleListCompat list = LocaleListCompat.getAdjustedDefault();
-            if (!list.isEmpty() && list.get(0) != null) {
-                return list.get(0);
-            }
-            return Locale.getDefault();
-        }
-        return Locale.forLanguageTag(tag);
+        return Locale.forLanguageTag(context.getString(R.string.lang_tag));
+    }
+
+    /** The current choice in the form used by preferences.xml, including one made in system settings. */
+    public static String getLanguage(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return AppPrefs.getLanguage(context);
+        Locale locale = AppCompatDelegate.getApplicationLocales().get(0);
+        if (locale == null) return "system";
+        return "Cyrl".equals(locale.getScript()) ? "uz-Cyrl" : locale.getLanguage();
     }
 
     /** Which API name field to show: "uz", "uzc", "ru" or "en". */
@@ -49,9 +55,11 @@ public class LocaleHelper {
      * (notifications, widget), where AppCompat does not apply the per-app locale.
      */
     public static Context localized(Context context) {
-        if ("system".equals(AppPrefs.getLanguage(context))) return context;
+        // Android 13+ applies the per-app language to every context itself.
+        String tag = AppPrefs.getLanguage(context);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || "system".equals(tag)) return context;
         Configuration config = new Configuration(context.getResources().getConfiguration());
-        config.setLocale(getLocale(context));
+        config.setLocale(Locale.forLanguageTag(tag));
         return context.createConfigurationContext(config);
     }
 }

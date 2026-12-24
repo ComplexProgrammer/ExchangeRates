@@ -1,7 +1,6 @@
 package exchangerates.complexprogrammer.uz.ads;
 
 import android.app.Activity;
-import android.os.Build;
 
 import com.google.android.ump.ConsentInformation;
 import com.google.android.ump.ConsentRequestParameters;
@@ -40,12 +39,7 @@ public class ConsentManager {
             // Consent from a previous session lets ads start without waiting for the network.
             activity.runOnUiThread(finish);
         } catch (Exception e) {
-            // If consent gathering fails for any reason, try running onCanRequestAds safely
-            activity.runOnUiThread(() -> {
-                if (!isActivityDead(activity)) {
-                    onCanRequestAds.run();
-                }
-            });
+            // Without a known consent state no ads may be requested; the next screen tries again.
         }
     }
 
@@ -69,6 +63,6 @@ public class ConsentManager {
     }
 
     private static boolean isActivityDead(Activity activity) {
-        return activity.isFinishing() || (Build.VERSION.SDK_INT >= 17 && activity.isDestroyed());
+        return activity.isFinishing() || activity.isDestroyed();
     }
 }

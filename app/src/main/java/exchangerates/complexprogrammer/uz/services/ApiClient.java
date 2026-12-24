@@ -14,7 +14,6 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
     public static final String BASE_URL = "https://complexprogrammer.uz/";
-    public static final String FLAG_URL = BASE_URL + "static/flag_image/%s.svg";
     private static final String CBU_URL = "https://cbu.uz/";
 
     private static OkHttpClient httpClient;

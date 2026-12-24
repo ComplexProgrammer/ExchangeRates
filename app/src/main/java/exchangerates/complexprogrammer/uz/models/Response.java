@@ -1,6 +1,9 @@
 package exchangerates.complexprogrammer.uz.models;
 
 import java.io.Serializable;
+import java.util.Locale;
+
+import exchangerates.complexprogrammer.uz.services.UzAlphabet;
 
 /** One currency rate as returned by the API (Central Bank of Uzbekistan format). */
 public class Response implements Serializable {
@@ -66,7 +69,7 @@ public class Response implements Serializable {
         String name;
         switch (lang) {
             case "uz":
-                name = CcyNm_UZ;
+                name = CcyNm_UZ == null ? null : UzAlphabet.modernize(CcyNm_UZ);
                 break;
             case "uzc":
                 name = CcyNm_UZC;
@@ -77,19 +80,22 @@ public class Response implements Serializable {
             default:
                 name = CcyNm_EN;
         }
-        return name == null || name.isEmpty() ? getCcy() : name;
+        if (name == null || name.isEmpty()) return getCcy();
+        // The bank writes a few names in capitals ("EVRO"); abbreviations such as "SDR" stay.
+        boolean shouting = name.length() > 3 && name.equals(name.toUpperCase(Locale.ROOT)) && name.indexOf(' ') < 0;
+        return shouting ? name.charAt(0) + name.substring(1).toLowerCase(Locale.ROOT) : name;
     }
 
     /** Whether the query matches the code or any of the localized names. */
     public boolean matches(String query) {
-        String q = query.trim().toLowerCase();
+        String q = UzAlphabet.fold(query.trim());
         if (q.isEmpty()) return true;
         return contains(Ccy, q) || contains(Code, q) || contains(CcyNm_UZ, q) || contains(CcyNm_UZC, q)
                 || contains(CcyNm_RU, q) || contains(CcyNm_EN, q);
     }
 
     private static boolean contains(String value, String q) {
-        return value != null && value.toLowerCase().contains(q);
+        return value != null && UzAlphabet.fold(value).contains(q);
     }
 
     public int getNominalValue() {
