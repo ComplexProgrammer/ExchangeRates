@@ -1,33 +1,37 @@
-# Google Play Console: 3.0.4 (30) versiyasi uçun çiqariliş eslatmalari
+# Google Play Console: 3.0.5 (31) versiyasi uçun çiqariliş eslatmalari
 
 Quyidagi matnni Play Console'dagi **"Release notes"** maydoniga nusxalang:
 
 ```xml
 <tr-TR>
-3.0.4 sürümündeki yenilikler:
+3.0.5 sürümündeki yenilikler:
 • Döviz açılırken ve uygulamaya dönerken gösterilen tam ekran reklamlar kaldırıldı
 • Döviz ekranında daha az reklam var ve reklamlar açıkça etiketlendi
 • Klavye açıkken reklam gizleniyor
+• Reklam kitaplığı güncellendi
 </tr-TR>
 
 <en-US>
-What's new in version 3.0.4:
+What's new in version 3.0.5:
 • Removed full-screen ads when opening a currency or returning to the app
 • Fewer ads on the currency screen, and ads are clearly labelled
 • The ad is hidden while the keyboard is open
+• Updated the ads library
 </en-US>
 
 <ru-RU>
-Что нового в версии 3.0.4:
+Что нового в версии 3.0.5:
 • Убрана полноэкранная реклама при открытии валюты и возврате в приложение
 • На экране валюты меньше рекламы, и она чётко обозначена
 • Реклама скрывается, пока открыта клавиатура
+• Обновлена рекламная библиотека
 </ru-RU>
 
 <uz-UZ>
-3.0.4 versiyasidagi yangiliklar:
+3.0.5 versiyasidagi yangiliklar:
 • Valyutani oçganda va ilovaga qaytganda çiqadigan töliq ekranli reklamalar olib taşlandi
 • Valyuta ekranida reklama kamaydi va aniq belgilandi
 • Klaviatura oçiq paytda reklama yaşiriladi
+• Reklama kutubxonasi yangilandi
 </uz-UZ>
 ```
