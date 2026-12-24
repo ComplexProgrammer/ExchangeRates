@@ -45,67 +45,67 @@ Ushbu hujjat **Exchange Rates in Uzbekistan** (`exchangerates.complexprogrammer.
 
 ---
 
-# 1. 🇺🇿 O'zbekcha (Lotin) — Asosiy Til
+# 1. 🇺🇿 Özbekça (Lotin) — Asosiy Til
 
 ### Ilova nomi (App name) — [28/30 belgi]:
 ```text
-Valyuta Kurslari: O'zbekiston
+Valyuta Kurslari: Özbekiston
 ```
 
 ### Qisqa tavsif (Short description) — [78/80 belgi]:
 ```text
-O'zbekistonda valyuta kurslari, qulay konverter, dinamik grafik va signallar.
+Özbekistonda valyuta kurslari, qulay konverter, dinamik grafik va signallar.
 ```
 
 ### To'liq tavsif (Full description):
 ```text
-⚠️ MUHIM OGOHLANTIRISH (DISCLAIMER):
-Ushbu ilova O'zbekiston Respublikasi Markaziy banki yoki boshqa davlat organlari nomidan ish olib bormaydi, ular bilan rasmiy aloqador emas va davlat tashkilotini IFODALAMAYDI.
-Ilova Markaziy bankning ommaviy ochiq ma'lumotlar bazasidan foydalangan holda mustaqil ishlab chiqilgan ma'lumot beruvchi va qulay hisob-kitob vositasidir.
+⚠️ MUHIM OGOHLANTIRIŞ (DISCLAIMER):
+Uşbu ilova Özbekiston Respublikasi Markaziy banki yoki boşqa davlat organlari nomidan iş olib bormaydi, ular bilan rasmiy aloqador emas va davlat taşkilotini IFODALAMAYDI.
+Ilova Markaziy bankning ommaviy oçiq ma'lumotlar bazasidan foydalangan holda mustaqil işlab çiqilgan ma'lumot beruvçi va qulay hisob-kitob vositasidir.
 
 🏛️ RASMIY AXBOROT MANBASI:
-Ilovada ko'rsatiladigan barcha valyuta kurslari O'zbekiston Respublikasi Markaziy bankining rasmiy ochiq portalidan olinadi:
-1. O'zbekiston Respublikasi Markaziy banki rasmiy veb-sayti:
+Ilovada körsatiladigan barça valyuta kurslari Özbekiston Respublikasi Markaziy bankining rasmiy oçiq portalidan olinadi:
+1. Özbekiston Respublikasi Markaziy banki rasmiy veb-sayti:
 https://cbu.uz
-2. O'zbekiston Respublikasi Hukumat portali:
+2. Özbekiston Respublikasi Hukumat portali:
 https://gov.uz
 
 ━━━━━━━━━━━━━━━━━━━━━
 ILOVA IMKONIYATLARI:
 ━━━━━━━━━━━━━━━━━━━━━
-"Valyuta Kurslari: O'zbekiston" — O'zbekistonda so'mga nisbatan barcha xalqaro valyutalar kurslarini kuzatish, tezkor konvertatsiya qilish va bozor dinamikasini tahlil qilish uchun eng qulay va ishonchli yordamchingiz.
+"Valyuta Kurslari: Özbekiston" — Özbekistonda sömga nisbatan barça xalqaro valyutalar kurslarini kuzatiş, tezkor konvertatsiya qiliş va bozor dinamikasini tahlil qiliş uçun eng qulay va işonçli yordamçingiz.
 
 💵 MARKAZIY BANKNING RASMIY KURSLARI:
-• AQSH Dollari (USD), Yevro (EUR), Rossiya Rubli (RUB) va dunyoning 70 dan ortiq valyutalari;
-• Har bir valyuta bo'yicha kunlik o'zgarishlar (o'sish yoki tushish foizlari va farqi);
-• Rasmiy e'lon qilingan sana va vaqt aniq ko'rsatiladi.
+• AQŞ Dollari (USD), Yevro (EUR), Rossiya Rubli (RUB) va dunyoning 70 dan ortiq valyutalari;
+• Har bir valyuta böyiça kunlik özgarişlar (ösiş yoki tuşiş foizlari va farqi);
+• Rasmiy e'lon qilingan sana va vaqt aniq körsatiladi.
 
 🔄 QULAY VA TEZKOR VALYUTA KONVERTERI:
-• Istalgan valyutani bir zumda so'mga yoki aksincha hisoblang;
-• Bitta tugma orqali valyutalarni almashtirish (Swap);
-• Katta summalar uchun qulay klaviatura va aniq yaxlitlash.
+• Istalgan valyutani bir zumda sömga yoki aksinça hisoblang;
+• Bitta tugma orqali valyutalarni almaştiriş (Swap);
+• Katta summalar uçun qulay klaviatura va aniq yaxlitlaş.
 
 📈 KURSLAR TARIXI VA DINAMIK GRAFIKLAR:
 • 7 kunlik, 30 kunlik va 1 yillik tarixiy kurslar jadvali;
-• Chiroyli va tushunarli grafiklar orqali valyuta trendini tahlil qiling;
-• Tanlangan davrdagi eng yuqori va eng past ko'rsatkichlar.
+• Çiroyli va tuşunarli grafiklar orqali valyuta trendini tahlil qiling;
+• Tanlangan davrdagi eng yuqori va eng past körsatkiçlar.
 
 🔔 AQLLI KURS SIGNALLARI (NOTIFICATIONS):
-• Belgilangan kursdan oshganda yoki tushganda avtomatik xabarnoma oling;
-• Yangi kunlik kurslar e'lon qilinganda birinchilardan bo'lib xabardor bo'ling.
+• Belgilangan kursdan oşganda yoki tuşganda avtomatik xabarnoma oling;
+• Yangi kunlik kurslar e'lon qilinganda birinçilardan bölib xabardor böling.
 
 ⭐ SARALANGANLAR (FAVORITES):
-• O'zingiz eng ko'p ishlatadigan valyutalarni (masalan, USD, EUR, RUB) ro'yxat yuqorisiga qadab qo'ying.
+• Özingiz eng köp işlatadigan valyutalarni (masalan, USD, EUR, RUB) röyxat yuqorisiga qadab qöying.
 
 📱 ASOSIY EKRAN VIDJETI:
-• Ilovani ochmasdan turib, telefoningiz bosh ekranida dolzarb kurslarni ko'rib turing.
+• Ilovani oçmasdan turib, telefoningiz boş ekranida dolzarb kurslarni körib turing.
 
 📴 OFLAYN REJIM:
-• Internet bo'lmagan paytda ham ilova oxirgi yuklangan kurslar bilan to'liq ishlaydi.
+• Internet bölmagan paytda ham ilova oxirgi yuklangan kurslar bilan töliq işlaydi.
 
 🌐 4 TA TIL VA TUNGI REJIM:
-• O'zbekcha (lotin va kirill), Ruscha va Inglizcha tillarni to'liq qo'llab-quvvatlaydi;
-• Ko'zni toliqtirmaydigan chiroyli tungi (Dark mode) va kunduzgi mavzu.
+• Özbekça (lotin va kirill), Rusça va Inglizça tillarni töliq qöllab-quvvatlaydi;
+• Közni toliqtirmaydigan çiroyli tungi (Dark mode) va kunduzgi mavzu.
 ```
 
 ---
@@ -313,7 +313,7 @@ https://gov.uz
 ```text
 Özbekistan Döviz Kurları
 ```
-*(Yoki agar tr-TR bo'limida o'zbekcha qoldirmoqchi bo'lsangiz: `Valyuta Kurslari: O'zbekiston`)*
+*(Yoki agar tr-TR bo'limida o'zbekcha qoldirmoqchi bo'lsangiz: `Valyuta Kurslari: Özbekiston`)*
 
 ### Kısa açıklama (Short description) — [77/80 karakter]:
 ```text

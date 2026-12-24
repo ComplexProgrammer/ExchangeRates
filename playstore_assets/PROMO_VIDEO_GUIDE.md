@@ -38,26 +38,26 @@ Quyidagi tayyor matnlardan nusxa oling:
 
 #### Video Sarlavhasi (Title):
 ```text
-Valyuta Kurslari: O'zbekiston — Valyuta Kurslari & Konverter
+Valyuta Kurslari: Özbekiston — Valyuta Kurslari & Konverter
 ```
 *(Yoki Inglizcha: `Exchange Rates: Uzbekistan — Rates & Currency Converter`)*
 
 #### Video Tavsifi (Description):
 ```text
-"Valyuta Kurslari: O'zbekiston" ilovasi — O'zbekistonda so'mga nisbatan barcha xalqaro valyutalar kurslarini kuzatish, tezkor konvertatsiya qilish va dinamik grafiklar orqali tahlil qilish uchun qulay yordamchingiz.
+"Valyuta Kurslari: Özbekiston" ilovasi — Özbekistonda sömga nisbatan barça xalqaro valyutalar kurslarini kuzatiş, tezkor konvertatsiya qiliş va dinamik grafiklar orqali tahlil qiliş uçun qulay yordamçingiz.
 
 📲 Google Play Store'dan yuklab oling:
 https://play.google.com/store/apps/details?id=exchangerates.complexprogrammer.uz
 
 Asosiy imkoniyatlar:
-• O'zbekiston Markaziy bankining kunlik rasmiy kurslari (USD, EUR, RUB va 70+ valyutalar)
+• Özbekiston Markaziy bankining kunlik rasmiy kurslari (USD, EUR, RUB va 70+ valyutalar)
 • Tezkor va aniq valyuta kalkulyatori / konverteri
 • 7 kunlik, 30 kunlik va 1 yillik interaktiv tarixiy grafiklar
-• Belgilangan narx bo'yicha aqlli kurs signallari (push xabarnomalar)
+• Belgilangan narx böyiça aqlli kurs signallari (push xabarnomalar)
 • Qulay asosiy ekran vidjeti va oflayn rejim
 
-⚠️ OGOHLANTIRISH (DISCLAIMER):
-Ushbu ilova O'zbekiston Respublikasi Markaziy banki yoki boshqa davlat organlari nomidan ish olib bormaydi va davlat tashkilotini ifodalamaydi. Ilova Markaziy bankning ommaviy ochiq ma'lumotlar bazasidan foydalangan holda yaratilgan mustaqil vositadir.
+⚠️ OGOHLANTIRIŞ (DISCLAIMER):
+Uşbu ilova Özbekiston Respublikasi Markaziy banki yoki boşqa davlat organlari nomidan iş olib bormaydi va davlat taşkilotini ifodalamaydi. Ilova Markaziy bankning ommaviy oçiq ma'lumotlar bazasidan foydalangan holda yaratilgan mustaqil vositadir.
 Rasmiy manbalar: https://cbu.uz | https://gov.uz
 ```
 
