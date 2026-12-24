@@ -8,7 +8,7 @@ Quyidagi matnni Play Console'dagi **"Release notes"** maydoniga nusxalang:
 • Döviz açılırken ve uygulamaya dönerken gösterilen tam ekran reklamlar kaldırıldı
 • Döviz ekranında daha az reklam var ve reklamlar açıkça etiketlendi
 • Klavye açıkken reklam gizleniyor
-• Reklam kitaplığı güncellendi
+• Uygulama kitaplıkları güncellendi
 </tr-TR>
 
 <en-US>
@@ -16,7 +16,7 @@ What's new in version 3.0.5:
 • Removed full-screen ads when opening a currency or returning to the app
 • Fewer ads on the currency screen, and ads are clearly labelled
 • The ad is hidden while the keyboard is open
-• Updated the ads library
+• Updated the app libraries
 </en-US>
 
 <ru-RU>
@@ -24,7 +24,7 @@ What's new in version 3.0.5:
 • Убрана полноэкранная реклама при открытии валюты и возврате в приложение
 • На экране валюты меньше рекламы, и она чётко обозначена
 • Реклама скрывается, пока открыта клавиатура
-• Обновлена рекламная библиотека
+• Обновлены библиотеки приложения
 </ru-RU>
 
 <uz-UZ>
@@ -32,6 +32,6 @@ What's new in version 3.0.5:
 • Valyutani oçganda va ilovaga qaytganda çiqadigan töliq ekranli reklamalar olib taşlandi
 • Valyuta ekranida reklama kamaydi va aniq belgilandi
 • Klaviatura oçiq paytda reklama yaşiriladi
-• Reklama kutubxonasi yangilandi
+• Ilova kutubxonalari yangilandi
 </uz-UZ>
 ```

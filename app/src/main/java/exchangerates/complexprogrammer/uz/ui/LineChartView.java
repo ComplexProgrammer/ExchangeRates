@@ -45,7 +45,7 @@ public class LineChartView extends View {
 
     public LineChartView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        lineColor = themeColor(com.google.android.material.R.attr.colorPrimary);
+        lineColor = themeColor(androidx.appcompat.R.attr.colorPrimary);
         int textColor = ContextCompat.getColor(context, R.color.text_secondary);
 
         linePaint.setStyle(Paint.Style.STROKE);
